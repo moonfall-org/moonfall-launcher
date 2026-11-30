@@ -288,7 +288,7 @@ impl Launcher {
             .filter(|_| !self.location_unavailable)
             .cloned()
         else {
-            self.mods_state.notice = Some(Err(tr("Select a Sunrise profile first.").to_string()));
+            self.mods_state.notice = Some(Err(tr("Select a Moonfall profile first.").to_string()));
             return;
         };
         // Only worlds of the setup on screen, in the order they are listed.
@@ -334,7 +334,7 @@ impl Launcher {
         let result = (|| {
             let instance = self
                 .selected_instance()
-                .ok_or_else(|| tr("Select a Sunrise profile first."))?;
+                .ok_or_else(|| tr("Select a Moonfall profile first."))?;
             let profile = sunrise_launcher::managed_play::Profile::open_selected(instance)?;
             let home = profile.home();
             let _guard = browser::try_lock_home(home).ok_or_else(|| {

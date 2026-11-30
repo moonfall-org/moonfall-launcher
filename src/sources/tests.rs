@@ -116,7 +116,7 @@ fn candidate_bases_finds_launcher_subfolders_and_excludes_own() {
     fs::create_dir_all(&dawn_sync).unwrap();
 
     let known = [
-        ("Sunrise's own store", own.clone()),
+        ("Moonfall's own store", own.clone()),
         ("Modrinth App", modrinth.clone()),
         ("GDLauncher", gd.clone()),
         ("Dawn Client", dawn.clone()),
@@ -193,7 +193,7 @@ fn a_version_file_that_is_not_the_pinned_one_is_refused() {
     let manifest = s.0.join("own/versions/26.3/26.3.json");
     let mojang = Mojang::new(b"{}");
     let error = fetch_manifest(&pins(), &manifest, &[], &|u| mojang.fetch(u), &|_| {}).unwrap_err();
-    assert!(error.contains("not the one Sunrise pins"), "{error}");
+    assert!(error.contains("not the one Moonfall pins"), "{error}");
     assert!(!manifest.exists());
 }
 

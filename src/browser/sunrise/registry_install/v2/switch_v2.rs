@@ -171,7 +171,7 @@ fn mod_name(index: &Index, slot: &str, item: &InstalledV2Mod) -> String {
         .unwrap_or_else(|| slot.to_owned())
 }
 
-/// Switch `instance` to exact prepared Sunrise build `tag` using the signed v2 registry.
+/// Switch `instance` to exact prepared Moonfall build `tag` using the signed v2 registry.
 pub fn switch_build_v2(
     target: &Target,
     identity: Identity,
@@ -181,7 +181,7 @@ pub fn switch_build_v2(
     switch_profile_build_v2(target, identity, tag, None, hooks)
 }
 
-/// Switch `instance` to exact prepared Sunrise build `tag` and persist `choice` atomically.
+/// Switch `instance` to exact prepared Moonfall build `tag` and persist `choice` atomically.
 pub fn switch_profile_build_v2(
     target: &Target,
     identity: Identity,
@@ -594,7 +594,7 @@ fn switch_build_v2_edit(
                 }
                 if !held_any {
                     return Err(
-                        tr("Sunrise couldn't prove a working mod set for this build.").into(),
+                        tr("Moonfall couldn't prove a working mod set for this build.").into(),
                     );
                 }
                 hold_missing_dependents(
@@ -874,7 +874,7 @@ pub(super) fn make_v2_hold(
         .path
         .file_name()
         .and_then(|n| n.to_str())
-        .ok_or_else(|| tr("Sunrise couldn't identify the mod archive filename.").to_owned())?
+        .ok_or_else(|| tr("Moonfall couldn't identify the mod archive filename.").to_owned())?
         .to_owned();
     let digest = sha256_bytes(&item.digest)?;
     let source = match &item.ownership {

@@ -1,13 +1,13 @@
 //! A shortcut on the desktop that plays one instance: it runs
 //! `sunrise-launcher play --instance <id>`, so the game starts without the launcher's window.
 //!
-//! - Linux: `<name> (Sunrise).desktop` on the desktop (executable, and marked trusted with `gio`
+//! - Linux: `<name> (Moonfall).desktop` on the desktop (executable, and marked trusted with `gio`
 //!   where it exists, so GNOME starts it), and the same entry in the applications menu
 //!   (`applications/sunrise-instance-<id>.desktop`, `desktop::data_home`).
-//! - macOS: `<name> (Sunrise).app`, a small app whose program is a shell script, with Sunrise's
+//! - macOS: `<name> (Moonfall).app`, a small app whose program is a shell script, with Moonfall's
 //!   icon. It has no Dock icon of its own (`LSUIElement`): the game's window is the one to see.
-//! - Windows: `<name> (Sunrise).lnk`, a Shell Link as Microsoft's published [MS-SHLLINK] format
-//!   lays it out, to the launcher's `.exe` with Sunrise's icon.
+//! - Windows: `<name> (Moonfall).lnk`, a Shell Link as Microsoft's published [MS-SHLLINK] format
+//!   lays it out, to the launcher's `.exe` with Moonfall's icon.
 //!
 //! Each shortcut names its instance's id inside it, so removing finds it after a rename.
 //! `SUNRISE_LAUNCHER_DESKTOP` points the desktop folder elsewhere, for tests.
@@ -74,7 +74,7 @@ pub fn file_name(name: &str, system: System) -> String {
         .collect();
     let clean = clean.trim().trim_matches('.');
     let clean = if clean.is_empty() { "Instance" } else { clean };
-    format!("{clean} (Sunrise).{}", system.extension())
+    format!("{clean} (Moonfall).{}", system.extension())
 }
 
 /// The id as a file name or bundle id part: letters, digits and `-`.
@@ -148,7 +148,7 @@ pub fn mac_app(exe: &Path, id: &str, name: &str) -> Vec<(&'static str, Vec<u8>, 
         xml(id),
     );
     let script = format!(
-        "#!/bin/sh\n# Plays the Sunrise instance {}.\nexec {} play --instance {}\n",
+        "#!/bin/sh\n# Plays the Moonfall instance {}.\nexec {} play --instance {}\n",
         name.replace('\n', " "),
         sh_quote(&exe.to_string_lossy()),
         sh_quote(id),
@@ -370,7 +370,7 @@ pub fn make_in(
         }
         System::Windows => {
             let args = windows_args(id);
-            let comment = format!("Play {name} in Sunrise");
+            let comment = format!("Play {name} in Moonfall");
             // On Windows the shell writes the shortcut (`write_windows_link`); elsewhere, and in
             // tests for the other systems, it is laid out from the format.
             #[cfg(windows)]

@@ -1,5 +1,5 @@
 //! The game's mod folder and the on/off list beside `options.txt` (`sunrise_client::mod_list`):
-//! which of Sunrise's mods are turned on, in `sunrise-mods.txt`.
+//! which of Moonfall's mods are turned on, in `sunrise-mods.txt`.
 /// The game's mod folder and on-list, beside `options.txt`.
 pub const MODS_DIR: &str = "sunrise-mods";
 

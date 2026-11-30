@@ -79,7 +79,7 @@ struct HostResources {
 fn host_resources(tag: &str) -> Result<HostResources, SetUpError> {
     if !backend::version_dir(tag).join(PROGRAM).is_file() {
         return Err(SetUpError::Other(trf(
-            "Sunrise {tag} has no server program. Install a newer game build first.",
+            "Moonfall {tag} has no server program. Install a newer game build first.",
             &[("tag", tag)],
         )));
     }
@@ -88,7 +88,7 @@ fn host_resources(tag: &str) -> Result<HostResources, SetUpError> {
     let folder = backend::resources_for_game(&base, &game_version);
     if !backend::prepared_at(&folder) {
         return Err(SetUpError::NotPrepared(trf(
-            "Sunrise {tag} isn't prepared yet: press Prepare on the Play page (it uses your own Minecraft {version})",
+            "Moonfall {tag} isn't prepared yet: press Prepare on the Play page (it uses your own Minecraft {version})",
             &[("tag", tag), ("version", game_version.as_str())],
         )));
     }
@@ -138,7 +138,7 @@ pub(super) fn set_up_in(
         let active_version = backend::hosting_game_version(&current)?;
         if active_version != game_version {
             return Err(trf(
-                "The active server runtime uses Minecraft {active}, but Sunrise {tag} uses Minecraft {selected}. Choose a Sunrise build for Minecraft {active}.",
+                "The active server runtime uses Minecraft {active}, but Moonfall {tag} uses Minecraft {selected}. Choose a Moonfall build for Minecraft {active}.",
                 &[
                     ("active", &active_version),
                     ("tag", tag),

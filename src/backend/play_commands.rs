@@ -120,7 +120,7 @@ pub(crate) fn client_with_resources(tag: &str, resources: &Path) -> Command {
     }
     // PipeWire remembers volume and mute per application name. The game's own name is
     // "PipeWire ALSA [sunrise-client]", shared with development and test runs, where
-    // muting it once left every later game silent: played from here it is "Sunrise".
+    // muting it once left every later game silent: played from here it is "Moonfall".
     if std::env::var_os("PIPEWIRE_PROPS").is_none() {
         cmd.env(
             "PIPEWIRE_PROPS",

@@ -1,6 +1,6 @@
-//! The launcher's view of Sunrise's design tokens (`crates/theme`, described in
+//! The launcher's view of Moonfall's design tokens (`crates/theme`, described in
 //! `docs/design-system.md`): the night look (`sunrise_launcher_theme::night`, a night sky or a dawn with
-//! Sunrise's violet) in Bricolage Grotesque, with Geist Mono for paths and codes (all bundled, SIL
+//! Moonfall's violet) in Bricolage Grotesque, with Geist Mono for paths and codes (all bundled, SIL
 //! Open Font License). Screens not rebuilt yet draw the Blocks parts in the night's colours.
 use gpui::{rgb, Hsla, WindowAppearance};
 use std::time::Duration;
@@ -119,7 +119,7 @@ pub fn pinned_dark(choice: Appearance) -> Option<bool> {
 }
 
 /// The look Settings ask for: the accent and launcher theme, at the player's Glass and Blur. A
-/// theme is one look: Sunrise's own is the night (an old light appearance became Taiga when the
+/// theme is one look: Moonfall's own is the night (an old light appearance became Taiga when the
 /// settings were read).
 pub fn from_settings(settings: &Settings, system: WindowAppearance) -> Theme {
     // What is painted, which is not always what is saved: a player's theme that is gone is
@@ -179,7 +179,7 @@ impl Theme {
         self
     }
 
-    /// Sunrise's own pages in `night`'s colours: a theme never changes how a page is laid out
+    /// Moonfall's own pages in `night`'s colours: a theme never changes how a page is laid out
     /// or works.
     pub fn with_night(self, night: Night) -> Self {
         let accent = self.accent_choice;
@@ -301,7 +301,7 @@ mod tests {
     use sunrise_launcher::backend::{Appearance, Settings};
     use sunrise_launcher::themes::Accent;
 
-    /// Nord draws Sunrise's pages in its own polar-night palette with the frost accent.
+    /// Nord draws Moonfall's pages in its own polar-night palette with the frost accent.
     #[test]
     fn nord_draws_sunrises_pages_in_its_colours() {
         let settings = Settings {
@@ -311,14 +311,14 @@ mod tests {
             ..Settings::default()
         };
         let theme = from_settings(&settings, WindowAppearance::Dark);
-        assert!(theme.glass, "Nord draws Sunrise's pages");
+        assert!(theme.glass, "Nord draws Moonfall's pages");
         assert!(theme.dark);
         assert_eq!(theme.night.page, 0x2e3440);
         assert_eq!(theme.night.accent, 0x88c0d0);
         assert_eq!(theme.accent_choice.rgb(), 0x88c0d0);
     }
 
-    /// Every theme keeps Sunrise's pages (so no page changes how it works or what is behind it)
+    /// Every theme keeps Moonfall's pages (so no page changes how it works or what is behind it)
     /// in its one look; only the colours differ, Hypr's page true black.
     #[test]
     fn the_new_families_keep_the_glass_pages() {
@@ -380,7 +380,7 @@ mod tests {
         );
     }
 
-    /// The light look keeps Sunrise's violet as it is and darkens only accents too pale for white.
+    /// The light look keeps Moonfall's violet as it is and darkens only accents too pale for white.
     #[test]
     fn the_light_accent_reads_on_white() {
         assert_eq!(super::readable_on_white(0x6b4bff), 0x6b4bff);

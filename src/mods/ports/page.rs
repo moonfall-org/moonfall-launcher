@@ -334,7 +334,7 @@ impl Launcher {
         let profile_name = self
             .selected_instance()
             .map(|i| i.name.clone())
-            .unwrap_or_else(|| tr("Sunrise").into());
+            .unwrap_or_else(|| tr("Moonfall").into());
         let build_id = self.ports_build();
         let current_project = row
             .entry

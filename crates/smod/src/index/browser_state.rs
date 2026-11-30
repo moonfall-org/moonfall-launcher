@@ -502,7 +502,7 @@ impl SourceId {
     pub fn label(self) -> &'static str {
         match self {
             SourceId::Modrinth => "Modrinth",
-            SourceId::Sunrise => "Sunrise",
+            SourceId::Sunrise => "Moonfall",
         }
     }
 }

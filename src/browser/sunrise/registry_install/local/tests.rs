@@ -279,7 +279,7 @@ fn stage_removal_cleans_row_missing_display_field_and_catches_windows_competing_
     )
     .unwrap();
     fs::write(mods.join("alpha.smod"), &bytes).unwrap();
-    // Sunrise row missing display field `page`: cannot deserialize as installed::Entry, so
+    // Moonfall row missing display field `page`: cannot deserialize as installed::Entry, so
     // `registry_claim` stays false, yet removal must still clean it up.
     let file = format!("{}/alpha.smod", smod_mod_list::DIR);
     let manifest_path = home.join(installed::MANIFEST);

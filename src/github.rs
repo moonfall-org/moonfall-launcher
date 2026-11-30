@@ -7,7 +7,7 @@
 //!   list, spend one call. After that the read is a conditional request with the saved ETag. An
 //!   anonymous 304 still counts against the hour (measured 2026-11-01), so that only saves the
 //!   download; with `SUNRISE_GITHUB_TOKEN` (CI) a 304 is free;
-//! - when GitHub answers with its rate limit (or not at all), Sunrise's own repository is read
+//! - when GitHub answers with its rate limit (or not at all), Moonfall's own repository is read
 //!   through the mirror `SUNRISE_GITHUB_MIRROR` names, if any ([`MIRROR`]: none built in);
 //! - when both fail, the last answer kept on disk is used, else the error says what happened.
 //!
@@ -19,7 +19,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 pub(crate) const API: &str = sunrise_launcher_addresses::GITHUB_API;
-/// The built-in read-only mirror of Sunrise's release reads: none. `SUNRISE_GITHUB_MIRROR` names one.
+/// The built-in read-only mirror of Moonfall's release reads: none. `SUNRISE_GITHUB_MIRROR` names one.
 pub const MIRROR: &str = "";
 
 /// How long a saved answer is used without asking again: the launcher looks for releases every
@@ -222,7 +222,7 @@ fn page_with(
     }
     Err(match from_mirror {
         Some(m) => crate::i18n::trf(
-            "{why}, and Sunrise's mirror of GitHub couldn't help either ({mirror}). Try again in a few minutes.",
+            "{why}, and Moonfall's mirror of GitHub couldn't help either ({mirror}). Try again in a few minutes.",
             &[("why", why.as_str()), ("mirror", m.as_str())],
         ),
         None => why,

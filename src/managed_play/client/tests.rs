@@ -210,7 +210,7 @@ fn recovery_refuses_a_saved_world_and_never_begins_play() {
     fs::write(home.join("saves"), b"not a directory").unwrap();
     assert!(
         matches!(recover(), Err(StartError::Other(detail)) if detail ==
-        "Sunrise couldn't check the saved worlds. No mods were turned off.")
+        "Moonfall couldn't check the saved worlds. No mods were turned off.")
     );
     assert_eq!(fs::read(&list).unwrap(), original);
 }
@@ -1071,7 +1071,7 @@ fi
     };
     let snapshot_error = |active: &Active, error: String| {
         let prefix =
-            "Sunrise couldn't verify the profile's saved game build (managed_play/resources.rs:";
+            "Moonfall couldn't verify the profile's saved game build (managed_play/resources.rs:";
         let line = error
             .strip_prefix(prefix)
             .and_then(|rest| rest.strip_suffix(")."));

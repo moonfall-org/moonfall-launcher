@@ -222,5 +222,5 @@ pub(super) fn sha256_bytes(hex: &str) -> Result<[u8; 32], String> {
 }
 
 fn unproved_switch() -> String {
-    tr("Sunrise couldn't verify the full mod set for this build. Nothing was switched.").into()
+    tr("Moonfall couldn't verify the full mod set for this build. Nothing was switched.").into()
 }

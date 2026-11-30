@@ -74,10 +74,10 @@ pub fn home(work: &Path) -> PathBuf {
 }
 
 pub fn play_unavailable() -> String {
-    tr("Playing Sunrise modpacks is paused. Choose another profile to play.").into()
+    tr("Playing Moonfall modpacks is paused. Choose another profile to play.").into()
 }
 
 pub fn remove_unavailable() -> String {
-    tr("Removing Sunrise modpacks is paused. Leave the pack in place; its files are unchanged.")
+    tr("Removing Moonfall modpacks is paused. Leave the pack in place; its files are unchanged.")
         .into()
 }

@@ -153,7 +153,7 @@ pub(super) fn set_up_problem(error: SetUpError) -> Problem {
 }
 
 const NEEDS_VERSION: &str =
-    crate::i18n::tr_key("Install a Sunrise game build first, then prepare it.");
+    crate::i18n::tr_key("Install a Moonfall game build first, then prepare it.");
 
 /// Creates a server: its folder, the world (a copy when asked), `init` and the settings, then adds it to
 /// the list. `tag` is the installed version whose programs and game files it uses when none are set up.
@@ -167,7 +167,7 @@ pub fn create(spec: &NewServer, tag: Option<&str>, log: &dyn Fn(String)) -> Resu
     if program().is_none() || !game_files_ready() {
         let tag = tag.ok_or_else(|| Problem::plain(tr(NEEDS_VERSION)))?;
         log(trf(
-            "Setting up the server programs from Sunrise {tag}",
+            "Setting up the server programs from Moonfall {tag}",
             &[("tag", tag)],
         ));
         set_up(tag).map_err(set_up_problem)?;

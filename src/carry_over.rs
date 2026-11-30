@@ -4,7 +4,7 @@
 //! staging folder left by an older launcher without finishing it. After the window opens, a
 //! background worker checks whether Horizon data exists, measures what would come over, and
 //! imports it only if the player accepts. Horizon's own folders are only read, and existing
-//! Sunrise files are never overwritten.
+//! Moonfall files are never overwritten.
 use crate::data_location::{self, Roots};
 use std::fmt;
 use std::fs::{self, File};
@@ -392,7 +392,7 @@ fn merge_tree(staged: &Path, target: &Path) -> Result<(), ImportError> {
 }
 
 /// Merges staged launcher state into `target`: structured JSON files (`instances.json`,
-/// `servers.json`, `settings.json`) are merged at the data level so existing Sunrise entries
+/// `servers.json`, `settings.json`) are merged at the data level so existing Moonfall entries
 /// stay intact while Horizon's profiles, servers and unset settings come over, and
 /// `horizon_import_prompted = true` is persisted atomically.
 fn merge_launcher_state(staged: &Path, target: &Path) -> Result<(), ImportError> {
@@ -443,7 +443,7 @@ fn write_json_atomic(
     Ok(())
 }
 
-/// Merges Horizon's `instances.json` into an existing Sunrise `instances.json` by instance id.
+/// Merges Horizon's `instances.json` into an existing Moonfall `instances.json` by instance id.
 fn merge_instances_json(staged: &Path, target: &Path) -> Result<(), ImportError> {
     if !staged.is_file() || !target.is_file() {
         return Ok(());
@@ -475,7 +475,7 @@ fn merge_instances_json(staged: &Path, target: &Path) -> Result<(), ImportError>
     write_json_atomic(target, &dst, false)
 }
 
-/// Appends non-duplicate server entries from Horizon's `servers.json` into Sunrise's.
+/// Appends non-duplicate server entries from Horizon's `servers.json` into Moonfall's.
 fn merge_servers_json(staged: &Path, target: &Path) -> Result<(), ImportError> {
     if !staged.is_file() || !target.is_file() {
         return Ok(());
@@ -501,7 +501,7 @@ fn merge_servers_json(staged: &Path, target: &Path) -> Result<(), ImportError> {
     write_json_atomic(target, &dst, false)
 }
 
-/// Copies unset keys from Horizon's `settings.json` into Sunrise's and persists
+/// Copies unset keys from Horizon's `settings.json` into Moonfall's and persists
 /// `horizon_import_prompted = true` atomically.
 fn merge_settings_json(staged: &Path, target: &Path) -> Result<(), ImportError> {
     let mut dst = read_json_file(target)

@@ -23,10 +23,11 @@ pub const MICROSOFT_LOGOUT_URL: &str =
 pub const GAME_REPO: &str = "sunrise-org/sunrise";
 
 /// Repository where launcher releases and links.json are published.
-pub const LAUNCHER_REPO: &str = "sunrise-org/sunrise-launcher";
+pub const LAUNCHER_REPO: &str = "moonfall-org/moonfall-launcher";
 
 /// Launcher README on GitHub.
-pub const README_URL: &str = "https://github.com/sunrise-org/sunrise-launcher/blob/main/README.md";
+pub const README_URL: &str =
+    "https://github.com/moonfall-org/moonfall-launcher/blob/main/README.md";
 
 // ------------------------------------------------------------------------------------------------
 // Mod registry and attestation policy

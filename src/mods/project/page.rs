@@ -481,7 +481,7 @@ impl Launcher {
                     .text_size(px(tokens::SMALL))
                     .text_color(c(p.muted))
                     .child(crate::glass_ui::icon("tick-02", 14., c(p.muted)))
-                    .child(tr("Reviewed by Sunrise")),
+                    .child(tr("Reviewed by Moonfall")),
             )
             .child(published_row);
 
@@ -587,7 +587,7 @@ impl Launcher {
         };
         let detail = match &dep.no_release_for {
             Some(build) => Some(trf(
-                "Has no release for Sunrise {build}.",
+                "Has no release for Moonfall {build}.",
                 &[("build", build)],
             )),
             None => detail,

@@ -201,7 +201,7 @@ fn native_shader_choice_follows_the_manifest_after_rename() {
     assert_eq!(
         listed
             .iter()
-            .filter(|p| p.description == "Sunrise shader pack")
+            .filter(|p| p.description == "Moonfall shader pack")
             .count(),
         1
     );

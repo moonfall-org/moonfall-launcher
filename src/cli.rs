@@ -63,7 +63,7 @@ use std::process::Command;
 #[command(
     name = crate::identity::EXECUTABLE,
     version = backend::VERSION,
-    about = "Installs, prepares and starts Sunrise. Without a subcommand, opens the window."
+    about = "Installs, prepares and starts Moonfall. Without a subcommand, opens the window."
 )]
 struct Cli {
     /// Print JSON instead of text, where a command has something to report
@@ -90,13 +90,13 @@ impl From<ProfileArg> for native_mods::Profile {
 enum Cmd {
     /// Write a shell completion script to stdout
     Completions { shell: clap_complete::Shell },
-    /// List Sunrise releases, or the installed versions
+    /// List Moonfall releases, or the installed versions
     Versions {
         /// Only the versions installed here (no network)
         #[arg(long)]
         installed: bool,
     },
-    /// Download and install a Sunrise build
+    /// Download and install a Moonfall build
     Install {
         /// A build tag (e.g. 26.3-0.1.0, nightly, or dev-2026-11-21-0c02067), or "latest" for the profile's channel
         tag: String,
@@ -124,7 +124,7 @@ enum Cmd {
         #[arg(long)]
         trust_unsigned: bool,
     },
-    /// Prepare a version's resources in Sunrise's own store from the pinned Minecraft files
+    /// Prepare a version's resources in Moonfall's own store from the pinned Minecraft files
     Prepare {
         /// Additional Minecraft folder to copy hash-matching files from before downloading
         #[arg(long, conflicts_with = "download")]
@@ -184,7 +184,7 @@ enum Cmd {
         update_lock: bool,
     },
     /// Native mods (docs/modding/src/how-to/native-mods.md): compile flat Rust mod projects against the profile's exact
-    /// Sunrise source revision with the launcher's own Rust, as the version the profile then
+    /// Moonfall source revision with the launcher's own Rust, as the version the profile then
     /// plays. Not sandboxed: the mods' code runs with your rights. If there are no native mods to build, it exits successfully; a
     /// server export still fails, as no engine is made. Reclaim disk by hand with `storage --clear all`
     /// or Settings → Storage
@@ -249,13 +249,13 @@ enum Cmd {
         #[arg(long)]
         crash: bool,
     },
-    /// Look for a newer Sunrise release and launcher, and install them
+    /// Look for a newer Moonfall release and launcher, and install them
     Update {
         /// Only report what is available
         #[arg(long)]
         check: bool,
     },
-    /// Linux: put Sunrise in the applications menu (an entry and the icon, under
+    /// Linux: put Moonfall in the applications menu (an entry and the icon, under
     /// $XDG_DATA_HOME), or take it out with --remove
     DesktopEntry {
         /// Remove the entry and the icon, and stop adding them back
@@ -307,7 +307,7 @@ enum Cmd {
         #[command(subcommand)]
         action: Option<MultiplayerCmd>,
     },
-    /// Sunrise modpacks from the registry: list installed packs
+    /// Moonfall modpacks from the registry: list installed packs
     Modpack {
         #[command(subcommand)]
         action: Option<ModpackCmd>,

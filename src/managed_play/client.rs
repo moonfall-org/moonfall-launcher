@@ -523,7 +523,7 @@ fn turn_off_mods(
                 "checking saved worlds before turning off mods: {}",
                 crate::launcher_log::safe_error(&error.to_string())
             );
-            crate::i18n::tr("Sunrise couldn't check the saved worlds. No mods were turned off.")
+            crate::i18n::tr("Moonfall couldn't check the saved worlds. No mods were turned off.")
                 .to_owned()
         })?
         .into_iter()

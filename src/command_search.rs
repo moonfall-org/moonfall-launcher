@@ -566,7 +566,7 @@ mod tests {
         let mut all = destinations();
         all.extend(shortcuts());
         all.extend([
-            entry(Group::Profiles, "Sunrise"),
+            entry(Group::Profiles, "Moonfall"),
             entry(Group::Profiles, "Wildflower Valley"),
             entry(Group::Worlds, "Birch Run"),
             entry(Group::Worlds, "Meadow Pond"),
@@ -614,7 +614,7 @@ mod tests {
                 "Servers › Host",
                 "Skins",
                 "Settings",
-                "Sunrise",
+                "Moonfall",
                 "Wildflower Valley",
                 "Search",
                 "Show or hide the sidebar",
@@ -810,7 +810,7 @@ mod tests {
         for _ in 0..7 {
             press(&mut search, "down");
         }
-        assert_eq!(on(&search), "Sunrise", "from the pages into the profiles");
+        assert_eq!(on(&search), "Moonfall", "from the pages into the profiles");
         assert_eq!(search.query.text(), "", "the arrows are not typed");
     }
 

@@ -7,13 +7,16 @@ use crate::i18n::tr;
 use serde_json::{json, Value};
 use std::collections::HashMap;
 
-/// The registry API; development builds take `SUNRISE_MOD_API` instead, to see the ratings
-/// against a local registry.
-fn api() -> String {
+/// The registry API, from `SUNRISE_MOD_API` (development builds only). This build has no built-in
+/// one: without it there are no ratings.
+fn api() -> Option<String> {
     std::env::var("SUNRISE_MOD_API")
         .ok()
         .filter(|_| cfg!(debug_assertions))
-        .unwrap_or_else(|| sunrise_launcher_addresses::MOD_API.to_owned())
+}
+
+fn no_api() -> String {
+    "ratings are not available: no registry API is set".to_owned()
 }
 
 /// A project's ratings: the average of its stars and how many players rated it.
@@ -32,7 +35,8 @@ fn totals_of(v: &Value) -> Totals {
 
 /// Every rated project's totals, by project ID.
 pub fn totals() -> Result<HashMap<String, Totals>, String> {
-    let (status, answer) = call("GET", &format!("{}/ratings", api()), None)?;
+    let api = api().ok_or_else(no_api)?;
+    let (status, answer) = call("GET", &format!("{api}/ratings"), None)?;
     if status != 200 {
         return Err(refusal(status));
     }
@@ -89,7 +93,7 @@ fn proof(
 /// certificate when the held one has expired (a nonce used or timed out, a certificate that ran
 /// out on the way).
 fn signed(account: &str, action: &str, project: &str, stars: u8) -> Result<Value, String> {
-    let api = api();
+    let api = api().ok_or_else(no_api)?;
     let project_path = super::super::modrinth::encode(project);
     let url = match action {
         "read" => format!("{api}/{project_path}/rating/mine"),
@@ -139,7 +143,7 @@ fn call(method: &str, url: &str, body: Option<Value>) -> Result<(u16, Value), St
         Ok(r) => r,
         Err(ureq::Error::Status(_, r)) => r,
         Err(ureq::Error::Transport(_)) => {
-            return Err(tr("Couldn't reach the Sunrise registry.").into());
+            return Err(tr("Couldn't reach the Moonfall registry.").into());
         }
     };
     let status = response.status();

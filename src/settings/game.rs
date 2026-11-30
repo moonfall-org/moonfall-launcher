@@ -38,7 +38,7 @@ impl Launcher {
         );
         let minecraft = self.settings.minecraft_dir.as_deref().map_or_else(
             || {
-                tr("Not found yet. Sunrise reads the game's own files from your Minecraft folder.")
+                tr("Not found yet. Moonfall reads the game's own files from your Minecraft folder.")
                     .to_string()
             },
             short,

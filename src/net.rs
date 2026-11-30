@@ -1,4 +1,4 @@
-//! Allowlisted downloads and anonymous Nightly requests, using the shared Sunrise proxy.
+//! Allowlisted downloads and anonymous Nightly requests, using the shared Moonfall proxy.
 
 pub(crate) use crate::proxy::anonymous_get_no_redirect;
 use crate::proxy::USER_AGENT;

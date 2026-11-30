@@ -16,10 +16,10 @@ const MAX_ATTESTATION: u64 = 1024 * 1024;
 /// Attestation status shown on the unreviewed warning for a local `.smod` file.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum LocalAttestation {
-    /// No attestation bundle came with the package; Sunrise cannot verify who built the file.
+    /// No attestation bundle came with the package; Moonfall cannot verify who built the file.
     Unsigned,
     /// A sidecar `.sigstore.json` bundle verified offline against the staged archive's SHA-256.
-    /// Proves the GitHub repository and build workflow, not that Sunrise reviewed the code.
+    /// Proves the GitHub repository and build workflow, not that Moonfall reviewed the code.
     Verified {
         repository: String,
         workflow: String,
@@ -136,7 +136,7 @@ fn check_sidecar_attestation(
     }
 }
 
-/// Find and pack every valid Sunrise mod folder under `root` into scratch `.smod` files.
+/// Find and pack every valid Moonfall mod folder under `root` into scratch `.smod` files.
 pub fn read_local_folder(root: &Path) -> Result<Vec<LocalPackage>, String> {
     let meta = fs::metadata(root).map_err(|e| format!("{}: {e}", root.display()))?;
     if !meta.is_dir() {
@@ -145,7 +145,7 @@ pub fn read_local_folder(root: &Path) -> Result<Vec<LocalPackage>, String> {
     let dirs = find_local_mod_dirs(root)?;
     if dirs.is_empty() {
         return Err(trf(
-            "No Sunrise mod folder (sunrise-mod.toml) was found in {folder}.",
+            "No Moonfall mod folder (sunrise-mod.toml) was found in {folder}.",
             &[("folder", &root.display().to_string())],
         ));
     }

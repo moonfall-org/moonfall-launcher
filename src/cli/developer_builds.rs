@@ -12,7 +12,7 @@ use sunrise_launcher::{
 /// Select this base explicitly with settings selected-version.
 #[derive(clap::Args)]
 pub(super) struct DeveloperInstall {
-    #[arg(help = tr("The trusted clean Sunrise checkout to package"))]
+    #[arg(help = tr("The trusted clean Moonfall checkout to package"))]
     checkout: PathBuf,
     #[arg(long, help = tr("The real sunrise-client executable built from that committed checkout"))]
     program: PathBuf,
@@ -50,7 +50,7 @@ pub(super) fn import(
     as_json: bool,
 ) -> Result<(), Error> {
     if !trust_unsigned {
-        return Err(tr("An imported build is unsigned: Sunrise can't check where it came from. If you trust it, pass --trust-unsigned.").into());
+        return Err(tr("An imported build is unsigned: Moonfall can't check where it came from. If you trust it, pass --trust-unsigned.").into());
     }
     let tag = build_import::import(path, version)?;
     let prepared = backend::check_prepared(&tag);

@@ -63,7 +63,7 @@ impl Scope {
 pub(super) struct PackFilters {
     /// One of the scope's categories, or all.
     pub(super) category: Option<String>,
-    /// Off: only packs made for the game Sunrise plays. On: every pack of the kind, each marked
+    /// Off: only packs made for the game Moonfall plays. On: every pack of the kind, each marked
     /// with how well it runs.
     pub(super) show_all: bool,
     /// None: by relevance with search text, else by downloads.
@@ -92,7 +92,7 @@ pub(super) struct PackState {
     pub(super) scroll: gpui::ScrollHandle,
     /// The pack whose page is open.
     pub(super) open: Option<super::pack_project::PackOpen>,
-    /// The "?" beside what Sunrise runs of a data pack: under the pointer, pressed open.
+    /// The "?" beside what Moonfall runs of a data pack: under the pointer, pressed open.
     help: (bool, bool),
 }
 
@@ -164,7 +164,7 @@ pub(super) fn check_world(home: &Path, world: &Path) -> Result<String, String> {
 }
 
 impl Launcher {
-    /// The selected setup that packs may go into: a Sunrise one, with its folder readable.
+    /// The selected setup that packs may go into: a Moonfall one, with its folder readable.
     fn pack_setup(&self) -> Option<(String, PathBuf)> {
         self.selected_instance()
             .filter(|_| !self.location_unavailable)
@@ -351,7 +351,7 @@ impl Launcher {
             return;
         }
         let Some((_, home)) = self.pack_setup() else {
-            self.mods_state.notice = Some(Err(tr("Select a Sunrise profile first.").to_string()));
+            self.mods_state.notice = Some(Err(tr("Select a Moonfall profile first.").to_string()));
             return;
         };
         self.dismiss_notice();
@@ -365,7 +365,7 @@ impl Launcher {
         });
     }
 
-    /// Where data packs come from and how much of one Sunrise runs, said once for every card:
+    /// Where data packs come from and how much of one Moonfall runs, said once for every card:
     /// the short of it, and the whole list behind a "?".
     fn data_pack_line(&self, cx: &mut Context<Self>) -> AnyElement {
         let (over, pinned) = self.mods_state.packs.help;
@@ -437,7 +437,7 @@ impl Launcher {
             .items_center()
             .gap(px(8.))
             .child(muted(tr(
-                "From Modrinth, into the worlds you choose. Sunrise runs most of what a data pack does.",
+                "From Modrinth, into the worlds you choose. Moonfall runs most of what a data pack does.",
             )))
             .child(div().relative().flex_none().child(help).children(said))
             .into_any_element()
@@ -465,7 +465,7 @@ impl Launcher {
         let from: AnyElement = match scope {
             Scope::Data => self.data_pack_line(cx),
             Scope::Shader => muted(tr(
-                "From Sunrise's registry and Modrinth, into this profile's shader packs.",
+                "From Moonfall's registry and Modrinth, into this profile's shader packs.",
             ))
             .into_any_element(),
             Scope::Resource => {
@@ -574,7 +574,7 @@ impl Launcher {
                                     .into_any_element()
                                 })
                             };
-                            // How well it runs here, in the source's words. What Sunrise runs of any
+                            // How well it runs here, in the source's words. What Moonfall runs of any
                             // data pack is said once, above the cards.
                             let common =
                                 data && support.reason() == Some(browser::datapack_support());
@@ -640,7 +640,7 @@ impl Launcher {
 /// The words a card and a pack's page name a source by.
 pub(super) fn source_label(source: SourceId) -> &'static str {
     match source {
-        SourceId::Sunrise => tr("Sunrise registry"),
+        SourceId::Sunrise => tr("Moonfall registry"),
         other => other.label(),
     }
 }

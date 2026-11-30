@@ -561,7 +561,7 @@ pub struct ReviewedWorldLocks {
 /// Lock the exact reviewed directories in path order without following redirected directories or
 /// aliased lock files. If any lock can't be acquired, release the rest and return an error.
 /// The caller keeps profile admission, rechecks the entire roster with [`review_risk`] after
-/// acquiring these locks and holds this guard through publishing. These locks exclude Sunrise's
+/// acquiring these locks and holds this guard through publishing. These locks exclude Moonfall's
 /// world opener, not arbitrary external file edits or new children in `saves`.
 pub fn lock_reviewed(worlds: &[WorldRisk]) -> Result<ReviewedWorldLocks, String> {
     let mut ordered: Vec<_> = worlds.iter().collect();

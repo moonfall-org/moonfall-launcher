@@ -143,7 +143,7 @@ fn existing_worlds_stay_where_they_are_and_every_folder_becomes_an_instance() {
     let ids: Vec<&str> = all.iter().map(|i| i.id.as_str()).collect();
     // A pack an earlier launcher ported (`ports/`) is not listed: its folder is left as it is.
     assert_eq!(ids, [DEFAULT, "pack:cozy"]);
-    assert_eq!(all[0].name, "Sunrise");
+    assert_eq!(all[0].name, "Moonfall");
     assert_eq!(all[0].home, home);
     assert_eq!(all[1].home, home.join("sunrise-packs/cozy/home"));
 
@@ -363,7 +363,7 @@ fn a_java_instance_survives_listing_and_saving_unchanged() {
                 }
             },
             "back": {
-                "name": "Back to Sunrise",
+                "name": "Back to Moonfall",
                 "java_kept": {"minecraft": "1.20.1", "memory_mb": 2048}
             }
         }
@@ -373,7 +373,7 @@ fn a_java_instance_survives_listing_and_saving_unchanged() {
     fs::write(&file, record.to_string()).unwrap();
     let folders = files(&home.join("instances"));
 
-    // Listing skips the Java instance; one that only keeps Java settings aside is a Sunrise one.
+    // Listing skips the Java instance; one that only keeps Java settings aside is a Moonfall one.
     let all = list_in(&home, &data);
     let ids: Vec<&str> = all.iter().map(|i| i.id.as_str()).collect();
     assert_eq!(ids, [DEFAULT, "back"]);
@@ -851,7 +851,7 @@ fn an_instance_without_a_channel_is_nightly_and_an_unknown_one_too() {
 
 /// A saved selection that names a ported pack (listed by an earlier launcher, its folder still in
 /// `ports/`) is retired: a command with no `--instance` refuses and names it instead of acting
-/// on Sunrise's setup, and the window clears it. Listed and unset selections are untouched.
+/// on Moonfall's setup, and the window clears it. Listed and unset selections are untouched.
 #[test]
 fn a_retired_selection_is_refused_not_replaced_by_sunrise() {
     let root = scratch("retired");
@@ -885,7 +885,7 @@ fn a_retired_selection_is_refused_not_replaced_by_sunrise() {
 }
 
 /// The same for a Java instance an earlier launcher made: it isn't listed, so a saved selection of
-/// it is retired and refused by name, not read as Sunrise.
+/// it is retired and refused by name, not read as Moonfall.
 #[test]
 fn a_retired_java_selection_is_refused_by_name() {
     let root = scratch("retired-java");

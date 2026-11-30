@@ -104,7 +104,7 @@ fn installed_source_label_distinguishes_catalogue_receipts_and_direct_github() {
     assert_eq!(row.source_label(), tr("Source"));
     for (added_from, expected) in [
         (AddedFrom::Github, tr("From GitHub")),
-        (AddedFrom::Discover, tr("Sunrise mods")),
+        (AddedFrom::Discover, tr("Moonfall mods")),
         (
             AddedFrom::Collection {
                 id: "collection-b".into(),
@@ -128,7 +128,7 @@ fn installed_source_label_distinguishes_catalogue_receipts_and_direct_github() {
         &[entry("registry", "1.0.0", true, A)],
         &world(&idx, &none, &none),
     );
-    assert_eq!(registry[0].source_label(), tr("Sunrise mods"));
+    assert_eq!(registry[0].source_label(), tr("Moonfall mods"));
 }
 
 #[test]

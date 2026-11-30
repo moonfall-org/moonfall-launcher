@@ -4,7 +4,7 @@
 //!   `pack.mcmeta`. The ones turned on are `options.txt`'s `resourcePacks` list (vanilla's
 //!   format, `"file/<name>"`, the bottom first), so the game's Resource Packs screen shows the
 //!   same choice. A pack turned on here goes on top, as the screen puts a newly picked one.
-//! - Shader packs: `shaderpacks/`, Sunrise's own (a folder with `sunrise-shaders.toml`, or a
+//! - Shader packs: `shaderpacks/`, Moonfall's own (a folder with `sunrise-shaders.toml`, or a
 //!   `.sshader`) and those in the `shaders/` format (a `.zip`, or a folder with `shaders/`), as
 //!   the game's Shader Packs page lists them (`shader_pack_list`). One at most is on:
 //!   `pickedShaderPack` in `sunrise-graphics.txt`.
@@ -41,11 +41,11 @@ pub struct Pack {
     /// Its file or folder name in the pack folder: the id commands take.
     pub file: String,
     pub path: PathBuf,
-    /// A Sunrise shader pack's own name, else the file's.
+    /// A Moonfall shader pack's own name, else the file's.
     pub title: String,
     /// `pack.mcmeta`'s description as plain text; a shader pack's format.
     pub description: String,
-    /// Its picture: a resource pack's `pack.png`, a Sunrise shader pack's `icon.png`.
+    /// Its picture: a resource pack's `pack.png`, a Moonfall shader pack's `icon.png`.
     pub icon: Option<Vec<u8>>,
     pub enabled: bool,
 }
@@ -64,7 +64,7 @@ fn shader_key(path: &Path) -> Option<String> {
     Some(format!("sunrise:{}", manifest.id))
 }
 
-/// Refuses a Sunrise shader pack whose id an installed one already has: two would show as one
+/// Refuses a Moonfall shader pack whose id an installed one already has: two would show as one
 /// pack, and which one the game ran would depend on their file names.
 fn refuse_installed_shader(dir: &Path, incoming: &Path) -> Result<(), String> {
     let Some(key) = shader_key(incoming) else {
@@ -206,7 +206,7 @@ pub fn list_with(home: &Path, kind: Kind, pictures: Pictures) -> Vec<Pack> {
     packs
 }
 
-/// The shader pack `sunrise-graphics.txt` picks: a Sunrise pack's `sunrise:<id>`, or the name of
+/// The shader pack `sunrise-graphics.txt` picks: a Moonfall pack's `sunrise:<id>`, or the name of
 /// one file or folder in `shaderpacks/`. Anything else (a path, `..`, nothing) picks no pack, so
 /// what is read from that file never leads out of the pack folder.
 fn picked_shader(home: &Path) -> Option<String> {
@@ -301,7 +301,7 @@ fn read_named(
             (file.clone(), description, icon)
         }
         Kind::Shader if path.join(SHADER_MANIFEST).is_file() || ext(SHADER_PACKAGE) => {
-            // A Sunrise shader pack's picture is its `icon.png`.
+            // A Moonfall shader pack's picture is its `icon.png`.
             let [manifest, icon] = entries(
                 path,
                 [Some(SHADER_MANIFEST), pictured.then_some("icon.png")],
@@ -311,7 +311,7 @@ fn read_named(
                 .and_then(|t| t.get("name")?.as_str().map(str::to_string));
             (
                 name.unwrap_or_else(|| file.clone()),
-                tr("Sunrise shader pack").into(),
+                tr("Moonfall shader pack").into(),
                 icon,
             )
         }

@@ -33,7 +33,7 @@ pub(super) fn resolve_v2_queue(
     while let Some((project_id, is_dependency, required_by, range)) = queue.pop_front() {
         let project = index.project(&project_id).ok_or_else(|| {
             InstallError::Refused(trf(
-                "Project {project} is not in the Sunrise registry.",
+                "Project {project} is not in the Moonfall registry.",
                 &[("project", &project_id)],
             ))
         })?;
@@ -103,7 +103,7 @@ pub(super) fn resolve_v2_queue(
             if let Some(dep_project_id) = dep.project.as_deref() {
                 let dep_project = index.project(dep_project_id).ok_or_else(|| {
                     InstallError::Refused(trf(
-                        "{mod} needs project {project}, which is not in the Sunrise registry.",
+                        "{mod} needs project {project}, which is not in the Moonfall registry.",
                         &[("mod", &project.name), ("project", dep_project_id)],
                     ))
                 })?;
@@ -194,7 +194,7 @@ pub(super) fn resolve_v2_queue(
             if let Some(chosen_pid) = options.provider_choices.get(&dep.mod_id) {
                 let chosen_project = index.project(chosen_pid).ok_or_else(|| {
                     InstallError::Refused(trf(
-                        "Chosen provider {project} for {dep} is not in the Sunrise registry.",
+                        "Chosen provider {project} for {dep} is not in the Moonfall registry.",
                         &[("project", chosen_pid), ("dep", &dep.mod_id)],
                     ))
                 })?;
@@ -255,7 +255,7 @@ pub(super) fn resolve_v2_queue(
                 [] => {
                     return Err(InstallError::NotForVersion(if saw_unknown {
                         trf(
-                            "{mod} needs {dep}, whose fit on Sunrise {build} is not known yet.",
+                            "{mod} needs {dep}, whose fit on Moonfall {build} is not known yet.",
                             &[
                                 ("mod", &project.name),
                                 ("dep", &dep.mod_id),
@@ -264,7 +264,7 @@ pub(super) fn resolve_v2_queue(
                         )
                     } else {
                         trf(
-                            "{mod} needs {dep} {range}, which has no release fitting Sunrise {build}.",
+                            "{mod} needs {dep} {range}, which has no release fitting Moonfall {build}.",
                             &[
                                 ("mod", &project.name),
                                 ("dep", &dep.mod_id),

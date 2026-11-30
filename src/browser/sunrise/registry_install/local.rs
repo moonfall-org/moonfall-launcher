@@ -242,7 +242,7 @@ fn stage_and_review(
         }
         if claims.single(id).map_err(|e| e.render(trf))?.is_some() {
             return Err(InstallError::Refused(trf(
-                "{mod} is installed from the Sunrise registry. Remove it first before installing an unreviewed copy.",
+                "{mod} is installed from the Moonfall registry. Remove it first before installing an unreviewed copy.",
                 &[("mod", &pkg.name)],
             )));
         }
@@ -269,7 +269,7 @@ fn stage_and_review(
         let (prior_archive, prior_sidecar, prior_version) = if let Some(prior) = before.get(id) {
             if prior.registry_claim {
                 return Err(InstallError::Refused(trf(
-                    "{mod} is installed from the Sunrise registry. Remove it first before installing an unreviewed copy.",
+                    "{mod} is installed from the Moonfall registry. Remove it first before installing an unreviewed copy.",
                     &[("mod", &pkg.name)],
                 )));
             }
@@ -510,7 +510,7 @@ fn revalidate_claims(live: &Path, checks: &[(String, String)]) -> Result<(), Str
     for (id, rel) in checks {
         if claims.single(id).map_err(|e| e.render(trf))?.is_some() {
             return Err(trf(
-                "{mod} is installed from the Sunrise registry. Remove it first before installing an unreviewed copy.",
+                "{mod} is installed from the Moonfall registry. Remove it first before installing an unreviewed copy.",
                 &[("mod", id)],
             ));
         }

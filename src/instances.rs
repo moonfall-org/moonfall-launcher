@@ -1,7 +1,7 @@
 //! Instances: separate game folders, each with its own worlds, options and packs.
 //!
 //! Nothing that exists moves. The game's home (`backend::game_home`) stays the default instance,
-//! "Sunrise", with its saves and options where they are. Imported modpacks (`ports/<pack>/home/`)
+//! "Moonfall", with its saves and options where they are. Imported modpacks (`ports/<pack>/home/`)
 //! and registry modpacks (`sunrise-packs/<id>/home/`) are instances too, played from their own
 //! folders as before. New instances get `instances/<slug>/` in the game's home. What the player
 //! chooses about an instance (its name, icon, group) is kept in `instances.json` in the
@@ -328,7 +328,7 @@ impl Incarnation {
 }
 
 /// Write the first profile choice before settings can be saved. An older launcher could have
-/// used the implicit Sunrise profile without ever writing `instances.json`.
+/// used the implicit Moonfall profile without ever writing `instances.json`.
 pub fn initialize_default() -> Result<(), String> {
     initialize_default_in(&backend::game_home(), &backend::data_dir())
 }
@@ -391,7 +391,7 @@ pub struct Instance {
     pub incarnation: Option<Incarnation>,
     pub icon: Option<Icon>,
     pub group: Option<String>,
-    /// Its pinned Sunrise version, if any (`Meta::version`).
+    /// Its pinned Moonfall version, if any (`Meta::version`).
     pub version: Option<String>,
     /// Which builds it follows when it keeps no version.
     pub channel: Channel,

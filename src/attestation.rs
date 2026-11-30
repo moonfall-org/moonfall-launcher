@@ -1,7 +1,7 @@
 //! Offline Sigstore attestation policy and per-computer publisher pinning for v2 registry mods.
 //!
 //! Cryptographic verification lives in `sunrise-attestation` (`crates/attestation`). This module
-//! applies Sunrise's release policy:
+//! applies Moonfall's release policy:
 //! - the attested repository ID equals the repository the release's own row says it was signed
 //!   from (the project's `repository.id` when the row names none);
 //! - the attested signer workflow equals the release's `workflow` field exactly;

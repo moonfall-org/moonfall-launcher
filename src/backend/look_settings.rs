@@ -161,8 +161,8 @@ mod tests {
         }
     }
 
-    /// Sunrise now names the orange theme. A player who chose the indigo one while it was
-    /// called Sunrise keeps it, with the accent they picked under it; one on the orange theme,
+    /// Moonfall now names the orange theme. A player who chose the indigo one while it was
+    /// called Moonfall keeps it, with the accent they picked under it; one on the orange theme,
     /// saved as `dawn` or not at all, stays there.
     #[test]
     fn the_indigo_theme_saved_as_sunrise_is_read_as_twilight() {
@@ -202,7 +202,7 @@ mod tests {
             assert_eq!(orange.accent.rgb(), 0xb4552f, "{text}");
             assert!(matches!(
                 themes::resolve(orange.theme.as_deref()),
-                themes::Resolved::Builtin(t) if t.id == "dawn" && t.name == "Sunrise"
+                themes::Resolved::Builtin(t) if t.id == "dawn" && t.name == "Moonfall"
             ));
         }
         assert_eq!(

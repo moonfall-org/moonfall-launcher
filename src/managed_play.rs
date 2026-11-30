@@ -111,11 +111,11 @@ pub(crate) fn unsettled_at(check: &str, error: Option<&dyn std::fmt::Display>) -
     let check = check.strip_prefix("src/").unwrap_or(&check);
     let reason = match error {
         Some(error) => crate::i18n::trf(
-            "Sunrise couldn't verify the profile's saved game build ({check}: {error}).",
+            "Moonfall couldn't verify the profile's saved game build ({check}: {error}).",
             &[("check", check), ("error", &error.to_string())],
         ),
         None => crate::i18n::trf(
-            "Sunrise couldn't verify the profile's saved game build ({check}).",
+            "Moonfall couldn't verify the profile's saved game build ({check}).",
             &[("check", check)],
         ),
     };

@@ -298,7 +298,7 @@ impl HideList {
 
     fn hide_profile_name(&self, name: &str) {
         let trimmed = name.trim();
-        if trimmed.is_empty() || trimmed.eq_ignore_ascii_case("Sunrise") {
+        if trimmed.is_empty() || trimmed.eq_ignore_ascii_case("Moonfall") {
             return;
         }
         if trimmed.len() >= 3 {
@@ -443,7 +443,7 @@ pub fn init(dir: &Path) {
         *file = Some(LogFile::open(dir, FILE_LIMIT));
     }
     line(format!(
-        "Sunrise launcher {} on {} {}",
+        "Moonfall launcher {} on {} {}",
         env!("CARGO_PKG_VERSION"),
         std::env::consts::OS,
         std::env::consts::ARCH
@@ -748,7 +748,7 @@ pub fn hide(term: impl Into<String>) {
     HIDE.hide(term);
 }
 
-/// Hide a custom profile name or folder slug from now on, keeping the default `"Sunrise"` name
+/// Hide a custom profile name or folder slug from now on, keeping the default `"Moonfall"` name
 /// visible. Short 1–2 byte names are registered as whole-word terms so they never blank
 /// substrings inside ordinary words.
 pub(crate) fn hide_profile_name(name: &str) {
@@ -1010,7 +1010,7 @@ mod tests {
                 assert!(crate::instances::list()
                     .iter()
                     .any(|instance| instance.name == name));
-                assert_eq!(scrub(&format!("Sunrise: {name}")), "Sunrise: <private>");
+                assert_eq!(scrub(&format!("Moonfall: {name}")), "Moonfall: <private>");
             },
         );
     }
@@ -1106,14 +1106,14 @@ mod tests {
                     "instances/<private>/logs/latest.log"
                 );
 
-                // Renamed default profile is hidden on delete refusal while "Sunrise" stays visible.
+                // Renamed default profile is hidden on delete refusal while "Moonfall" stays visible.
                 let refusal = crate::instances::delete("Private Main Home").unwrap_err();
                 let scrubbed_refusal = scrub(&refusal);
                 assert!(
                     !scrubbed_refusal.contains("Private Main Home"),
                     "{scrubbed_refusal:?}"
                 );
-                assert_eq!(scrub("Sunrise launcher"), "Sunrise launcher");
+                assert_eq!(scrub("Moonfall launcher"), "Moonfall launcher");
             },
         );
     }
@@ -1282,7 +1282,7 @@ mod tests {
         }
         assert_eq!(safe_error(crate::native_mods::CANCELLED), "cancelled");
         assert_eq!(
-            safe_error("Sunrise dev-2026-11-25-bbbbbbb is already being prepared."),
+            safe_error("Moonfall dev-2026-11-25-bbbbbbb is already being prepared."),
             "the build is already being prepared"
         );
     }

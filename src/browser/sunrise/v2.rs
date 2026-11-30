@@ -92,7 +92,7 @@ impl From<VerifyError> for LoadError {
 impl fmt::Display for LoadError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::KeyNotConfigured => f.write_str(tr("Sunrise mod registry key not configured.")),
+            Self::KeyNotConfigured => f.write_str(tr("Moonfall mod registry key not configured.")),
             Self::Fetch(reason) => f.write_str(reason),
             Self::BadSignature(_) => {
                 f.write_str(tr("The mod registry index signature could not be verified."))

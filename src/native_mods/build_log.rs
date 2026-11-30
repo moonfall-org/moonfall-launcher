@@ -172,7 +172,7 @@ impl Refusal {
     pub fn plain(&self) -> String {
         let why = match self {
             Self::Features { mod_id } => trf(
-                "{mod} can't be built here: it asks for build options Sunrise's game doesn't offer.",
+                "{mod} can't be built here: it asks for build options Moonfall's game doesn't offer.",
                 &[("mod", mod_id)],
             ),
         };

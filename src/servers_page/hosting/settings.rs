@@ -7,7 +7,7 @@ impl Launcher {
         let running = status.running();
         if self.servers.config.is_none() {
             return card().p(px(16.)).child(hint(tr(if self.older_sunrise() {
-                "This server's Sunrise is too old to show its settings here. Update it on the Backups tab, then they appear."
+                "This server's Moonfall is too old to show its settings here. Update it on the Backups tab, then they appear."
             } else {
                 "Reading the settings…"
             })));
@@ -207,7 +207,7 @@ impl Launcher {
         } else {
             None
         };
-        let about = tr("Remove this server from Sunrise and move its worlds, settings and backups to the trash.");
+        let about = tr("Remove this server from Moonfall and move its worlds, settings and backups to the trash.");
         if !self.servers.confirm_delete {
             let delete = danger(self.host_button(
                 "host-delete",

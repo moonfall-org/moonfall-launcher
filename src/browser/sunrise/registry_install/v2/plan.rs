@@ -74,7 +74,7 @@ pub(super) fn select_project_release<'a>(
     if let Some(pinned) = pinned_version {
         let Some(release) = project.releases.iter().find(|r| r.version == pinned) else {
             return Err(InstallError::NotForVersion(trf(
-                "Pinned version {version} of {mod} is not in the Sunrise registry.",
+                "Pinned version {version} of {mod} is not in the Moonfall registry.",
                 &[("version", pinned), ("mod", &project.name)],
             )));
         };
@@ -100,7 +100,7 @@ pub(super) fn select_project_release<'a>(
         }
         if unfit_hashes.contains(&release.file.sha256.to_ascii_lowercase()) {
             return Err(InstallError::NotForVersion(trf(
-                "{mod} {version} does not fit Sunrise {build}.",
+                "{mod} {version} does not fit Moonfall {build}.",
                 &[
                     ("mod", &project.name),
                     ("version", pinned),
@@ -114,7 +114,7 @@ pub(super) fn select_project_release<'a>(
                 gone => Err(jars_gone(gone)),
             },
             FitVerdict::DoesNotFit => Err(InstallError::NotForVersion(trf(
-                "{mod} {version} does not fit Sunrise {build}.",
+                "{mod} {version} does not fit Moonfall {build}.",
                 &[
                     ("mod", &project.name),
                     ("version", pinned),
@@ -122,7 +122,7 @@ pub(super) fn select_project_release<'a>(
                 ],
             ))),
             FitVerdict::Unknown => Err(InstallError::NotForVersion(trf(
-                "Fit for {mod} {version} on Sunrise {build} is not known yet.",
+                "Fit for {mod} {version} on Moonfall {build} is not known yet.",
                 &[
                     ("mod", &project.name),
                     ("version", pinned),
@@ -178,7 +178,7 @@ pub(super) fn select_project_release<'a>(
     }
     if let Some(range) = range.filter(|_| saw_out_of_range) {
         return Err(InstallError::NotForVersion(trf(
-            "No release of {mod} in {range} fits Sunrise {build}.",
+            "No release of {mod} in {range} fits Moonfall {build}.",
             &[
                 ("mod", &project.name),
                 ("range", &range.to_string()),
@@ -190,7 +190,7 @@ pub(super) fn select_project_release<'a>(
         Err(jars_gone(&gone))
     } else if saw_unknown {
         Err(InstallError::NotForVersion(trf(
-            "Fit for {mod} on Sunrise {build} is not known yet.",
+            "Fit for {mod} on Moonfall {build} is not known yet.",
             &[("mod", &project.name), ("build", build)],
         )))
     } else if !saw_does_not_fit && saw_revoked {
@@ -200,7 +200,7 @@ pub(super) fn select_project_release<'a>(
         )))
     } else {
         Err(InstallError::NotForVersion(trf(
-            "{mod} does not fit Sunrise {build}.",
+            "{mod} does not fit Moonfall {build}.",
             &[("mod", &project.name), ("build", build)],
         )))
     }
@@ -260,7 +260,7 @@ pub fn plan_v2_install(
     for project_id in requested_projects {
         let project = index.project(project_id).ok_or_else(|| {
             InstallError::Refused(trf(
-                "Project {project} is not in the Sunrise registry.",
+                "Project {project} is not in the Moonfall registry.",
                 &[("project", project_id)],
             ))
         })?;
@@ -339,7 +339,7 @@ pub fn plan_v2_update(
         let Some(project_id) = current.ownership.project_id() else {
             if strict {
                 return Err(InstallError::Refused(trf(
-                    "Sunrise couldn't confirm that {mod} came from the Sunrise registry, so it can't be updated here.",
+                    "Moonfall couldn't confirm that {mod} came from the Moonfall registry, so it can't be updated here.",
                     &[("mod", &current.package.manifest.name)],
                 )));
             }
@@ -348,7 +348,7 @@ pub fn plan_v2_update(
         let Some(project) = index.project(project_id) else {
             if strict {
                 return Err(InstallError::Refused(trf(
-                    "{mod} is no longer listed in the Sunrise registry.",
+                    "{mod} is no longer listed in the Moonfall registry.",
                     &[("mod", &current.package.manifest.name)],
                 )));
             }
@@ -439,12 +439,12 @@ pub fn plan_v2_update(
                 });
                 if has_newer_unknown {
                     return Err(InstallError::NotForVersion(trf(
-                        "Fit for newer {mod} on Sunrise {build} is not known yet.",
+                        "Fit for newer {mod} on Moonfall {build} is not known yet.",
                         &[("mod", &project.name), ("build", build)],
                     )));
                 } else if has_newer_no_fit {
                     return Err(InstallError::NotForVersion(trf(
-                        "Newer {mod} does not fit Sunrise {build}.",
+                        "Newer {mod} does not fit Moonfall {build}.",
                         &[("mod", &project.name), ("build", build)],
                     )));
                 }

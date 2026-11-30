@@ -104,7 +104,7 @@ pub fn binary(dir: &Path) -> Option<PathBuf> {
 /// Why a version's preparer can't be used: it is from before the commands this launcher runs.
 pub fn too_old(version: &str) -> String {
     crate::i18n::trf(
-        "Sunrise {version} is too old for this launcher: install a newer version.",
+        "Moonfall {version} is too old for this launcher: install a newer version.",
         &[("version", version)],
     )
 }
@@ -945,7 +945,7 @@ fn reply(
         .is_none_or(|format| format > FORMAT)
     {
         return Err(crate::i18n::tr(
-            "This Sunrise version's preparer is newer than the launcher understands: update the launcher.",
+            "This Moonfall version's preparer is newer than the launcher understands: update the launcher.",
         )
         .into());
     }
@@ -996,7 +996,7 @@ pub(crate) fn sounds(
 fn missing_version_advice(error: &str) -> Option<String> {
     let (path, _) = error
         .strip_prefix("Missing ")?
-        .rsplit_once(". Sunrise does not download the game: ")?;
+        .rsplit_once(". Moonfall does not download the game: ")?;
     let path = Path::new(path);
     let parent = path.parent()?;
     if path.extension()? != "json"
@@ -1731,7 +1731,7 @@ esac"#,
     #[test]
     fn preparer_missing_version_file_has_launcher_instructions() {
         let error = missing_version_advice(
-            "Missing /game with spaces/versions/26.3/26.3.json. Sunrise does not download the game: pass --minecraft-dir or set SUNRISE_MINECRAFT_DIR.",
+            "Missing /game with spaces/versions/26.3/26.3.json. Moonfall does not download the game: pass --minecraft-dir or set SUNRISE_MINECRAFT_DIR.",
         )
         .unwrap();
         assert!(error.starts_with(
@@ -1744,7 +1744,7 @@ esac"#,
         ));
         assert!(!error.contains("--minecraft-dir"));
         assert!(missing_version_advice(
-            "Missing /game/versions/26.3/26.3.jar. Sunrise does not download the game: pass --minecraft-dir."
+            "Missing /game/versions/26.3/26.3.jar. Moonfall does not download the game: pass --minecraft-dir."
         ).is_none());
     }
 

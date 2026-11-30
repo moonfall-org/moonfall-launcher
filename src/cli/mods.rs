@@ -419,7 +419,7 @@ fn install(
         return Err(format!("{} is a data pack: say which world with --world.", p.title).into());
     }
     if p.kind == Kind::Mod {
-        return Err(tr("Only Sunrise registry mods can be installed by the browser.").into());
+        return Err(tr("Only Moonfall registry mods can be installed by the browser.").into());
     }
     let done = installed::install(&source, &p, everything, home, game, &line)?;
     if as_json {
@@ -686,7 +686,7 @@ fn registry_project<'a>(
 
 fn search_registry(kind: Kind, text: Vec<String>, as_json: bool) -> Result<(), Error> {
     if kind != Kind::Mod {
-        return Err(tr("Sunrise's registry lists only mods: use --kind mod.").into());
+        return Err(tr("Moonfall's registry lists only mods: use --kind mod.").into());
     }
     let catalog = sunrise::v2::index().map_err(|error| error.to_string())?;
     let text = text.join(" ").to_lowercase();
@@ -734,14 +734,14 @@ fn install_registry(
     as_json: bool,
 ) -> Result<(), Error> {
     if world.is_some() {
-        return Err(tr("Sunrise's registry lists only mods.").into());
+        return Err(tr("Moonfall's registry lists only mods.").into());
     }
     if everything {
         return Err(tr("Registry mods must fit the profile's game build.").into());
     }
     let catalog = sunrise::v2::index().map_err(|error| error.to_string())?;
     let p = registry_project(&catalog.index, &project)
-        .ok_or_else(|| trf("{mod} isn't in Sunrise's registry.", &[("mod", &project)]))?;
+        .ok_or_else(|| trf("{mod} isn't in Moonfall's registry.", &[("mod", &project)]))?;
     let progress_line = progress(p.name.clone());
     let target = sunrise::Target::of(instance)?;
     let installed = sunrise::install_registry_v2(
@@ -831,7 +831,7 @@ fn update_registry(
             .iter()
             .all(|entry| entry.kind == Kind::Mod && !registry(entry))
     {
-        return Err(tr("Only Sunrise registry mods can be updated by this command.").into());
+        return Err(tr("Only Moonfall registry mods can be updated by this command.").into());
     }
     let ids = chosen
         .iter()
@@ -894,7 +894,7 @@ fn report_updates(
                 } else {
                     println!(
                         "{}",
-                        trf("{mod} isn't in Sunrise's registry.", &[("mod", &e.title)])
+                        trf("{mod} isn't in Moonfall's registry.", &[("mod", &e.title)])
                     );
                 }
                 continue;

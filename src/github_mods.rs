@@ -28,7 +28,7 @@ pub(crate) use source::{forward, pack_pasted, pack_pin, pack_pins};
 pub use source::{SourceOrigin, SourceTrack};
 
 /// What a player is told before a mod from GitHub is installed.
-pub const WARNING: &str = crate::i18n::tr_key("Not reviewed by the Sunrise registry. Native mods run with full access to this computer. Read the source first.");
+pub const WARNING: &str = crate::i18n::tr_key("Not reviewed by the Moonfall registry. Native mods run with full access to this computer. Read the source first.");
 
 /// The most a release asset or a mod's archive may be.
 const MAX_ASSET: u64 = 64 << 20;
@@ -429,7 +429,7 @@ impl Origin {
         }
     }
 
-    /// Whether this mod was added outside the Sunrise registry or collections,
+    /// Whether this mod was added outside the Moonfall registry or collections,
     /// so it never participates in automatic or Update all checks.
     pub fn is_manual(&self) -> bool {
         !matches!(
@@ -770,7 +770,7 @@ fn fetch_packages(
         return Err(FetchError::NoMods {
             release: found.tag.is_some(),
             detail: trf(
-                "No Sunrise mod packages were found at {source}.",
+                "No Moonfall mod packages were found at {source}.",
                 &[("source", &found.label())],
             ),
         });

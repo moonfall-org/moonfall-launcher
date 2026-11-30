@@ -276,7 +276,7 @@ pub(in crate::backend) fn download_for_owner(
     );
     if let Err(e) = accounts.save_renewed() {
         log(crate::i18n::trf(
-            "Sunrise: the accounts are not saved: {error}",
+            "Moonfall: the accounts are not saved: {error}",
             &[("error", &e.to_string())],
         ));
     }
@@ -323,7 +323,7 @@ pub fn download_version_for_owner(
 /// more bullet after a list of places Sunrise looked.
 fn sign_in_to_download(version: &str) -> String {
     crate::i18n::trf(
-        "Sign in with the Microsoft account that owns Minecraft: Sunrise then downloads {version} from Mojang itself.",
+        "Sign in with the Microsoft account that owns Minecraft: Moonfall then downloads {version} from Mojang itself.",
         &[("version", version)],
     )
 }

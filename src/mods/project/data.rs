@@ -20,13 +20,13 @@ mod tests {
     fn a_target_label_names_the_profile_and_only_an_exact_build_when_known() {
         // The key is English and its placeholders are language-independent; keep the test English.
         crate::i18n::set(crate::i18n::Language::English);
-        assert_eq!(target_label("Sunrise 1.3", None), "Sunrise 1.3");
+        assert_eq!(target_label("Moonfall 1.3", None), "Moonfall 1.3");
         assert_eq!(
-            target_label("Sunrise 1.3", Some("b42")),
-            "Sunrise 1.3 (b42)"
+            target_label("Moonfall 1.3", Some("b42")),
+            "Moonfall 1.3 (b42)"
         );
         // Current behaviour, recorded: an empty build is passed through, so the label shows "()".
         // If a caller starts skipping empty builds, change this expectation with it.
-        assert_eq!(target_label("Sunrise 1.3", Some("")), "Sunrise 1.3 ()");
+        assert_eq!(target_label("Moonfall 1.3", Some("")), "Moonfall 1.3 ()");
     }
 }

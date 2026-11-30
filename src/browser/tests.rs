@@ -277,7 +277,7 @@ fn modrinth_answers() {
     assert_eq!(p.page, "https://modrinth.com/resourcepack/fresh-animations");
     assert_eq!(p.support(GAME), Support::Works);
     assert_eq!(p.downloads, 51404735);
-    // A Java mod is not one Sunrise runs.
+    // A Java mod is not one Moonfall runs.
     let jar = json!({"project_id": "AANobbMI", "project_type": "mod", "slug": "sodium",
         "versions": ["26.3"], "categories": ["fabric", "optimization"]});
     let sodium = modrinth::parse_hit(&jar).unwrap();

@@ -22,7 +22,7 @@ pub fn error_message(error: Error) -> String {
             tr("Another build needs these resources, so they were kept.").into()
         }
         Error::Io(_) => tr(
-            "Sunrise couldn't access a file or folder. Close any programs using it and try again.",
+            "Moonfall couldn't access a file or folder. Close any programs using it and try again.",
         )
         .into(),
         error => crate::native_mods::cache_error(error),

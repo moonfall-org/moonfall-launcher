@@ -188,7 +188,7 @@ impl Launcher {
                     .text_size(px(tokens::SMALL))
                     .text_color(rgb(palette().muted))
                     .child(tr(
-                        "Neither option is reviewed by Sunrise, and neither updates automatically.",
+                        "Neither option is reviewed by Moonfall, and neither updates automatically.",
                     )),
             );
         let body =

@@ -198,7 +198,7 @@ fn plain(step: Step, raw: &str) -> String {
             Step::Build => tr("No connection: the mod tools couldn't be downloaded."),
             Step::Prepare => tr("No connection: the game's files couldn't be downloaded."),
             Step::Start | Step::Crash => {
-                tr("No connection: Sunrise couldn't check what it needs to play.")
+                tr("No connection: Moonfall couldn't check what it needs to play.")
             }
         }
         .to_string();

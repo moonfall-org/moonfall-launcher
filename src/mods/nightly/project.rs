@@ -468,7 +468,7 @@ impl Launcher {
                             .font_weight(FontWeight::SEMIBOLD)
                             .child(dependency_label(&dependency.name, &dependency.version)),
                     )
-                    .child(note(tr("Sunrise mods"))),
+                    .child(note(tr("Moonfall mods"))),
             );
         }
         let approve =
@@ -492,7 +492,7 @@ impl Launcher {
                 .child(heading))
             .child(note(trf("Game build: {build}", &[("build", &base)])))
             .child(div().id("nightly-consent-mods").max_h(px(185.)).overflow_y_scroll().child(list))
-            .child(note(tr("Sunrise hasn't reviewed this code. Building and playing run the author's code on your computer.")))
+            .child(note(tr("Moonfall hasn't reviewed this code. Building and playing run the author's code on your computer.")))
             .child(div().flex().justify_end().gap(px(8.))
                 .child(button("nightly-consent-cancel", tr("Cancel")).on_click(cx.listener(|this, _, _, cx| {
                     this.close_sheet();
@@ -545,10 +545,10 @@ pub(in crate::mods) fn source_error(
                 tr("GitHub’s request limit was reached. Try again later.").into()
             }
             sources::Failure::NoManifest => source.map_or_else(
-                || tr("No Sunrise mod at this commit").into(),
+                || tr("No Moonfall mod at this commit").into(),
                 |source| {
                     trf(
-                        "No Sunrise mod at this commit. Expected {manifest}.",
+                        "No Moonfall mod at this commit. Expected {manifest}.",
                         &[("manifest", source.manifest())],
                     )
                 },

@@ -55,7 +55,7 @@ impl Http for Transport {
 }
 
 /// Download consent for this mod set, never a permission to execute Java code. It decides only
-/// jars that no installed Sunrise registry mod lists: those are fetched without asking.
+/// jars that no installed Moonfall registry mod lists: those are fetched without asking.
 #[non_exhaustive]
 pub enum Permission<'a> {
     Refuse,
@@ -156,7 +156,7 @@ impl std::error::Error for PrepareError {
     }
 }
 
-/// In-game ids of the mods installed from the Sunrise registry, read from the installed rows of
+/// In-game ids of the mods installed from the Moonfall registry, read from the installed rows of
 /// the game folder `game_dir`. An unreadable list names none, so every jar then asks as before.
 pub fn registry_mods(game_dir: &Path) -> BTreeSet<String> {
     Installed::load(game_dir)

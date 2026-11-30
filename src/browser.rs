@@ -1,9 +1,9 @@
-//! The mod browser's sources: Sunrise's own registry (mods, modpacks, resource and shader packs)
+//! The mod browser's sources: Moonfall's own registry (mods, modpacks, resource and shader packs)
 //! and Modrinth, searched only for resource packs, data packs and Iris-format shader packs. Each
 //! result says how well it runs, and a file is downloaded only after its checksum matches
 //! (docs/mod-browser.md).
 //!
-//! Java mods and modpacks are not offered from Modrinth: Sunrise doesn't run Java code
+//! Java mods and modpacks are not offered from Modrinth: Moonfall doesn't run Java code
 //! (docs/modding/src/how-to/content-mods.md). Packs go to `resourcepacks/` and `shaderpacks/`,
 //! data packs into a world ([`installed::install_datapack`]).
 pub mod details;
@@ -16,21 +16,21 @@ pub mod sunrise;
 
 pub use sunrise_launcher_smod::install_lock::{lock_home, try_lock_home, HomeLockGuard};
 
-/// The Minecraft version Sunrise plays: the installed build's, read once per search or install.
+/// The Minecraft version Moonfall plays: the installed build's, read once per search or install.
 pub fn game() -> String {
     crate::backend::played_version_id()
 }
 
 pub use sunrise_launcher_smod::index::browser_state::{Kind, SourceId};
 
-/// How well a project runs in Sunrise.
+/// How well a project runs in Moonfall.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Support {
-    /// Made for the version Sunrise plays, and Sunrise reads everything it uses.
+    /// Made for the version Moonfall plays, and Moonfall reads everything it uses.
     Works,
     /// It loads, with the limit said.
     Partial(String),
-    /// It can't run in Sunrise: never offered for install.
+    /// It can't run in Moonfall: never offered for install.
     No(String),
 }
 
@@ -107,7 +107,7 @@ pub struct FileRef {
     pub name: String,
     pub size: u64,
     pub sha512: Option<String>,
-    /// What Sunrise's registry lists.
+    /// What Moonfall's registry lists.
     pub sha256: Option<String>,
     pub sha1: Option<String>,
     pub primary: bool,
@@ -159,7 +159,7 @@ pub struct Query {
     /// Off: only what runs (made for `game`). On: everything of the kind, each result marked
     /// with how well it runs.
     pub everything: bool,
-    /// The Minecraft version Sunrise plays ([`game`]).
+    /// The Minecraft version Moonfall plays ([`game`]).
     pub game: String,
     pub offset: usize,
     pub limit: usize,
@@ -211,7 +211,7 @@ pub const IRIS: &str = "iris";
 pub const IRIS_LABEL: &str =
     crate::i18n::tr_key("Iris-format pack: most work, some effects may not");
 
-/// How well a project of `kind` made for `game_versions` and `loaders` runs in Sunrise on `game`.
+/// How well a project of `kind` made for `game_versions` and `loaders` runs in Moonfall on `game`.
 pub fn support(kind: Kind, game_versions: &[String], loaders: &[String], game: &str) -> Support {
     match kind {
         Kind::ResourcePack => {
@@ -226,12 +226,12 @@ pub fn support(kind: Kind, game_versions: &[String], loaders: &[String], game: &
                 Support::Partial("Lists no Minecraft version.".into())
             }
         }
-        // Iris-format packs from Modrinth: a shaders/-folder zip, which most of Sunrise's
+        // Iris-format packs from Modrinth: a shaders/-folder zip, which most of Moonfall's
         // shader pipeline reads; the registry's own `.sshader` packs took the first branch.
         Kind::Shader if loaders.iter().any(|l| l == IRIS) => {
             Support::Partial(crate::i18n::tr(IRIS_LABEL).into())
         }
-        Kind::Shader => Support::No("Not one of Sunrise's own shader packs.".into()),
+        Kind::Shader => Support::No("Not one of Moonfall's own shader packs.".into()),
         Kind::DataPack => {
             let made_for = match newest_release(game_versions) {
                 _ if game_versions.iter().any(|v| v == game) => String::new(),
@@ -240,18 +240,18 @@ pub fn support(kind: Kind, game_versions: &[String], loaders: &[String], game: &
             };
             Support::Partial(format!("{made_for}{}", datapack_support()))
         }
-        // Sunrise's own mods and modpacks took the first branch; nothing else is a Sunrise mod.
+        // Moonfall's own mods and modpacks took the first branch; nothing else is a Moonfall mod.
         Kind::Mod | Kind::Modpack => {
-            Support::No("Sunrise doesn't run Java mods or modpacks.".into())
+            Support::No("Moonfall doesn't run Java mods or modpacks.".into())
         }
     }
 }
 
-/// What a data pack does in Sunrise today, said before install; the install says it for the
+/// What a data pack does in Moonfall today, said before install; the install says it for the
 /// pack's own files (`crate::datapacks::coverage`).
 pub fn datapack_support() -> &'static str {
     crate::i18n::tr(
-        "Sunrise runs a data pack's functions, function tags, predicates, item modifiers, recipes, loot tables, advancements, villager trades, damage types, most tags and most worldgen (biomes, features, structures, dimensions). Other files, such as world presets, are not read yet.",
+        "Moonfall runs a data pack's functions, function tags, predicates, item modifiers, recipes, loot tables, advancements, villager trades, damage types, most tags and most worldgen (biomes, features, structures, dimensions). Other files, such as world presets, are not read yet.",
     )
 }
 

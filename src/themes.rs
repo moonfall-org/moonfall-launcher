@@ -2,7 +2,7 @@
 //! Home.
 //!
 //! An accent is a hue, and the player may pick any of them; seven hues have names, as shortcuts.
-//! Sunrise's violet is the default. Another hue turns the violet tokens (`sunrise_launcher_theme::Blocks`'
+//! Moonfall's violet is the default. Another hue turns the violet tokens (`sunrise_launcher_theme::Blocks`'
 //! accent and the main action's face, bevel and lip) to it, keeping their saturation and
 //! lightness, then darkens or lightens each just enough to read as well as the violet does: white
 //! on the face at 4.5:1, the accent at 3:1 on every background.
@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 use sunrise_launcher_theme::night::{Land, Mood, Night, SkyArt};
 use sunrise_launcher_theme::{contrast, Blocks};
 
-/// An accent: a hue in degrees, or none for Sunrise's violet, whose tokens are the palette's own
+/// An accent: a hue in degrees, or none for Moonfall's violet, whose tokens are the palette's own
 /// and stay untouched; and for a colour typed as hex, that colour (the glass look wears it as
 /// is, the light look takes its hue).
 #[derive(Clone, Copy, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -39,7 +39,7 @@ impl ThemeAccent {
 
 /// A launcher theme: free for everyone in Settings › Appearance, never sold or claimed. Each
 /// has a sky (six stops, top to bottom) and the accent it brings. A theme that brings a whole
-/// palette carries its one [`Night`] (there is no light and dark of a theme) and paints Sunrise's
+/// palette carries its one [`Night`] (there is no light and dark of a theme) and paints Moonfall's
 /// own pages with it; the other themes only change the sky.
 pub struct Theme {
     /// Its name in `Settings::theme`.
@@ -117,7 +117,7 @@ pub const NORD: Theme = Theme {
     palette: Some(&NORD_DARK),
 };
 
-/// Dawn's night: the Sunrise website's Morning palette (sunny `frontend/site/styles/globals.css`): a
+/// Dawn's night: the Moonfall website's Morning palette (sunny `frontend/site/styles/globals.css`): a
 /// warm charcoal room, cream light, peach and amber from the sun, the burnt-orange brand on its
 /// buttons. A warm dusk sky, never magenta or saturated red.
 pub const DAWN_DARK: Night = Night {
@@ -195,14 +195,14 @@ pub const HYPR_DARK: Night = Night {
 /// launcher with none saved wears. Its id is `dawn`, as it was saved before it took the name.
 pub const DAWN_THEME: Theme = Theme {
     id: "dawn",
-    name: "Sunrise",
+    name: "Moonfall",
     description: "Warm charcoal and orange",
     sky: DAWN_DARK.sky,
     accent: ThemeAccent::Colour(0xb4552f),
     palette: Some(&DAWN_DARK),
 };
 
-/// Hypr Neon: OLED black with neon cyan and magenta, on Sunrise's pages with solid plates.
+/// Hypr Neon: OLED black with neon cyan and magenta, on Moonfall's pages with solid plates.
 pub const HYPR_NEON: Theme = Theme {
     id: "hypr_neon",
     name: "Hypr Neon",
@@ -247,7 +247,7 @@ pub const OCEAN_DARK: Night = Night {
     },
 };
 
-/// Deep Ocean: teal water, light shafts and bubbles, on Sunrise's glass pages.
+/// Deep Ocean: teal water, light shafts and bubbles, on Moonfall's glass pages.
 pub const DEEP_OCEAN: Theme = Theme {
     id: "deep_ocean",
     name: "Deep Ocean",
@@ -292,7 +292,7 @@ pub const AUTUMN_DARK: Night = Night {
     },
 };
 
-/// Autumn Forest: amber and rust under falling leaves, on Sunrise's glass pages.
+/// Autumn Forest: amber and rust under falling leaves, on Moonfall's glass pages.
 pub const AUTUMN_FOREST: Theme = Theme {
     id: "autumn_forest",
     name: "Autumn Forest",
@@ -337,7 +337,7 @@ pub const CHERRY_DARK: Night = Night {
     },
 };
 
-/// Cherry Blossom: a pink twilight with drifting petals, on Sunrise's glass pages.
+/// Cherry Blossom: a pink twilight with drifting petals, on Moonfall's glass pages.
 pub const CHERRY_BLOSSOM: Theme = Theme {
     id: "cherry_blossom",
     name: "Cherry Blossom",
@@ -382,7 +382,7 @@ pub const AURORA_DARK: Night = Night {
     },
 };
 
-/// Midnight Aurora: green and violet curtains over a deep blue night, on Sunrise's glass pages.
+/// Midnight Aurora: green and violet curtains over a deep blue night, on Moonfall's glass pages.
 pub const MIDNIGHT_AURORA: Theme = Theme {
     id: "midnight_aurora",
     name: "Midnight Aurora",
@@ -488,11 +488,11 @@ pub const TAIGA: Theme = Theme {
     palette: Some(&TAIGA_NIGHT),
 };
 
-/// Sunrise's own theme's line in Settings.
+/// Moonfall's own theme's line in Settings.
 pub const TWILIGHT_NAME: &str = crate::i18n::tr_key("Twilight");
 pub const TWILIGHT_DESCRIPTION: &str = crate::i18n::tr_key("Indigo night and violet");
 
-/// The launcher themes past Sunrise's own sky: the featured families first, then the older ones.
+/// The launcher themes past Moonfall's own sky: the featured families first, then the older ones.
 pub const THEMES: [Theme; 10] = [
     DAWN_THEME,
     HYPR_NEON,
@@ -506,12 +506,12 @@ pub const THEMES: [Theme; 10] = [
     NORD,
 ];
 
-/// Sunrise's own theme's key in `Settings::theme_accents`.
+/// Moonfall's own theme's key in `Settings::theme_accents`.
 pub const TWILIGHT: &str = "twilight";
 
-/// What Twilight was saved as while it carried the name Sunrise. Settings that say so are read
+/// What Twilight was saved as while it carried the name Moonfall. Settings that say so are read
 /// as Twilight (`backend::look_settings`), so the indigo look a player chose stays theirs now
-/// that Sunrise names the orange one.
+/// that Moonfall names the orange one.
 pub const TWILIGHT_BEFORE: &str = "sunrise";
 
 /// A theme's key in `Settings::theme_accents`: its id (a player's theme keeps its own
@@ -534,7 +534,7 @@ pub fn own_accent(id: Option<&str>) -> Accent {
 }
 
 /// The accent a theme starts with: the one last picked under it, else its own (violet for
-/// Sunrise's).
+/// Moonfall's).
 pub fn starting_accent(
     id: Option<&str>,
     kept: &std::collections::BTreeMap<String, Accent>,
@@ -568,7 +568,7 @@ pub fn resolve(id: Option<&str>) -> Resolved {
     }
 }
 
-/// The theme named `id` (`Settings::theme`): Dawn while none is saved, None for Sunrise's own sky
+/// The theme named `id` (`Settings::theme`): Dawn while none is saved, None for Moonfall's own sky
 /// ([`TWILIGHT`]) or a name this launcher doesn't know.
 pub fn theme(id: Option<&str>) -> Option<&'static Theme> {
     let id = id.unwrap_or(DAWN_THEME.id);

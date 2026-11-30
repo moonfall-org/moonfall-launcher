@@ -227,7 +227,7 @@ impl Launcher {
             .flex_col()
             .child(title(tr("Import from Horizon").into()))
             .child(muted(trf(
-                "Horizon data was found on this computer ({size}). You can copy your {items} into Sunrise.",
+                "Horizon data was found on this computer ({size}). You can copy your {items} into Moonfall.",
                 &[("size", &size), ("items", &items)],
             )))
             .child(muted(tr(
@@ -312,7 +312,7 @@ impl Launcher {
             ),
             Notice::Cancelled => (
                 tr("Import cancelled"),
-                tr("Nothing was changed. Your Sunrise and Horizon files are untouched.")
+                tr("Nothing was changed. Your Moonfall and Horizon files are untouched.")
                     .to_string(),
                 tr("Close"),
             ),

@@ -341,7 +341,7 @@ impl Launcher {
                 None => option.on_click(cx.listener(move |this, _, _, cx| {
                     let preview = if duplicate {
                         this.selected_instance()
-                            .ok_or_else(|| tr("Select a Sunrise profile first.").to_string())
+                            .ok_or_else(|| tr("Select a Moonfall profile first.").to_string())
                             .and_then(instances::CopyPreview::read)
                             .map(Some)
                     } else {
@@ -361,7 +361,7 @@ impl Launcher {
             });
         }
         let mut icons = row().flex_wrap().child(
-            button("new-mark", tr("Sunrise"))
+            button("new-mark", tr("Moonfall"))
                 .when(icon.is_none(), |d| d.border_color(rgb(p.accent_ink)))
                 .on_click(cx.listener(|this, _, _, cx| {
                     if let Some(d) = this.instances.dialog.as_mut().filter(|d| !d.busy) {

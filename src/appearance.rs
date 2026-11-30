@@ -13,7 +13,7 @@ use crate::themes::{self, Accent, Resolved};
 use std::path::{Path, PathBuf};
 
 /// The id of the theme being painted: the saved one, Dawn for none saved or a player's theme
-/// that is missing, Sunrise for an id this launcher doesn't know.
+/// that is missing, Moonfall for an id this launcher doesn't know.
 pub fn effective_id(settings: &Settings) -> String {
     match themes::resolve(settings.theme.as_deref()) {
         Resolved::Twilight => themes::TWILIGHT.into(),

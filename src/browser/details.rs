@@ -43,18 +43,18 @@ impl Sort {
     }
 }
 
-/// A search's filters. Empty: the browser's defaults (what runs in Sunrise).
+/// A search's filters. Empty: the browser's defaults (what runs in Moonfall).
 #[derive(Clone, Debug, Default, PartialEq, Eq, Hash)]
 pub struct Filters {
     /// Every one of these categories (`decoration`, `worldgen`...).
     pub categories: Vec<String>,
-    /// Every one of these tags: Sunrise's registry only, a project's own words (`zoom`, `pvp`...).
+    /// Every one of these tags: Moonfall's registry only, a project's own words (`zoom`, `pvp`...).
     pub tags: Vec<String>,
-    /// One Minecraft version, in place of the one Sunrise plays.
+    /// One Minecraft version, in place of the one Moonfall plays.
     pub game_version: Option<String>,
     /// None: by relevance with search text, else by downloads.
     pub sort: Option<Sort>,
-    /// Only what works on the selected instance: Sunrise's registry leaves out the native mods
+    /// Only what works on the selected instance: Moonfall's registry leaves out the native mods
     /// with no version that builds on it.
     pub works_on: bool,
 }
@@ -68,7 +68,7 @@ impl Filters {
             Sort::Relevance
         })
     }
-    /// A game version other than `game`, the one Sunrise plays, was asked for.
+    /// A game version other than `game`, the one Moonfall plays, was asked for.
     pub fn other_version(&self, game: &str) -> bool {
         self.game_version.as_deref().is_some_and(|v| v != game)
     }

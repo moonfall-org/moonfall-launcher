@@ -97,7 +97,7 @@ impl Change {
         };
         match (world_count, one_mod) {
             (0, _) if unchecked_update => lines.push(
-                tr("Sunrise can't check whether this update removes blocks or items your worlds use.")
+                tr("Moonfall can't check whether this update removes blocks or items your worlds use.")
                     .into(),
             ),
             (0, _) => (),
@@ -298,7 +298,7 @@ mod tests {
         assert_eq!(
             sources,
             [
-                Some("Lanterns · Sunrise registry".into()),
+                Some("Lanterns · Moonfall registry".into()),
                 Some("Lanterns · GitHub".into()),
                 Some("Lanterns · Local file".into())
             ]
@@ -508,7 +508,7 @@ mod tests {
             warning,
             concat!(
                 "This replaces the installed version with the GitHub release you selected.\n\n",
-                "Sunrise can't check whether this update removes blocks or items your worlds use."
+                "Moonfall can't check whether this update removes blocks or items your worlds use."
             )
         );
         assert!(!impact.risks_worlds());
@@ -518,7 +518,7 @@ mod tests {
             "Update: Lanterns (lanterns).\n\n",
             "Installed archive: old release\nsunrise-mods/lanterns.smod\nSHA-256: old digest\n\n",
             "Replacement archive: new release\nsunrise-mods/lanterns.smod\nSHA-256: new digest\n\n",
-            "Sunrise can't check whether this update removes blocks or items your worlds use."
+            "Moonfall can't check whether this update removes blocks or items your worlds use."
         )
         );
     }

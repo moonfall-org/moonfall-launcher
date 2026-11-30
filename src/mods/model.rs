@@ -455,14 +455,14 @@ impl Row {
     pub(super) fn source_label(&self) -> &str {
         use sunrise_launcher::github_mods::AddedFrom;
         let Some(local) = &self.local else {
-            return tr("Sunrise mods");
+            return tr("Moonfall mods");
         };
         let Some(origin) = &local.github else {
             return tr("Local file");
         };
         match &origin.added_from {
             Some(AddedFrom::Collection { name, .. }) => name,
-            Some(AddedFrom::Discover) => tr("Sunrise mods"),
+            Some(AddedFrom::Discover) => tr("Moonfall mods"),
             Some(AddedFrom::Github) => tr("From GitHub"),
             Some(AddedFrom::LocalFolder { .. }) => tr("From source"),
             // Only the paste flow installed GitHub packages without a source tracker.
@@ -471,7 +471,7 @@ impl Row {
         }
     }
 
-    /// Badge for mods added outside the Sunrise registry: "From source" (GitHub link or local
+    /// Badge for mods added outside the Moonfall registry: "From source" (GitHub link or local
     /// repository folder) or "Local" (a local `.smod` file).
     pub(crate) fn manual_badge(&self) -> Option<ManualBadge> {
         let local = self.local.as_ref()?;

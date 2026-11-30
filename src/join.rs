@@ -7,7 +7,7 @@
 //! - servers: the game's own `servers.dat` (`server_list`) with the status ping the Multiplayer
 //!   screen sends, Join, Save and Remove; an invite code joins through `join_friend`;
 //! - featured servers: a bundled pair, Horizon Minecraft (joinable once its address is set)
-//!   and Sunrise's own (inert, coming soon); no backend service.
+//!   and Moonfall's own (inert, coming soon); no backend service.
 use super::*;
 use crate::frame::button;
 use crate::frame::Reach as _;
@@ -18,7 +18,7 @@ use gpui::{rgb, rgba};
 /// Horizon Minecraft's address, passed to the game as written. Empty: the row has no Join.
 pub(crate) const HORIZON_ADDRESS: &str = "play.playhorizon.dev";
 
-/// A server Sunrise features, bundled: there is no service to ask.
+/// A server Moonfall features, bundled: there is no service to ask.
 #[derive(Debug, PartialEq)]
 pub(crate) struct Featured {
     pub name: &'static str,
@@ -37,7 +37,7 @@ pub(crate) enum Badge {
     /// Horizon's site icon.
     Horizon,
     /// The launcher's own mark.
-    Sunrise,
+    Moonfall,
 }
 
 /// Horizon's icon as its site draws it: an H on dark purple, 16 cells a side, painted as
@@ -85,11 +85,11 @@ fn featured_with(horizon: &'static str) -> Vec<Featured> {
             badge: Badge::Horizon,
         },
         Featured {
-            name: crate::i18n::tr_key("Sunrise server"),
+            name: crate::i18n::tr_key("Moonfall server"),
             address: None,
-            note: crate::i18n::tr_key("Sunrise's own server"),
+            note: crate::i18n::tr_key("Moonfall's own server"),
             inert: crate::i18n::tr_key("Coming soon"),
-            badge: Badge::Sunrise,
+            badge: Badge::Moonfall,
         },
     ]
 }
@@ -154,7 +154,7 @@ fn server_picture(
             .rounded(crate::tokens::r(crate::tokens::R_CONTROL))
             .into_any_element(),
         (None, Some(Badge::Horizon)) => horizon_mark(36.).into_any_element(),
-        (None, Some(Badge::Sunrise)) => crate::mark(36.).into_any_element(),
+        (None, Some(Badge::Moonfall)) => crate::mark(36.).into_any_element(),
         (None, None) => tile(name, 36.).into_any_element(),
     }
 }

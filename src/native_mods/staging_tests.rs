@@ -422,7 +422,7 @@ fn planning_routes_uses_transient_staging_without_installed_routes() {
     let routes = planning::routes(home.path(), None).unwrap();
     assert!(
         matches!(&routes.mods[..], [(id, Route::Unchecked { reason })]
-            if id == "route_check" && reason.contains("Install Sunrise first")),
+            if id == "route_check" && reason.contains("Install Moonfall first")),
         "{routes:?}"
     );
     assert!(

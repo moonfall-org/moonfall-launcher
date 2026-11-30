@@ -854,7 +854,7 @@ fn a_collection_whose_base_has_no_release_for_the_build_installs_the_others_and_
     );
 
     // The dependants are greyed with the reason; the one with nothing missing shows none.
-    let reason = Some("Needs macaws_lib, which has no release for Sunrise Stable · 0.1.0.");
+    let reason = Some("Needs macaws_lib, which has no release for Moonfall Stable · 0.1.0.");
     for dependants in [&cards[1], &cards[2]] {
         assert!(dependants.fit.faded());
         assert_eq!(dependants.fit.reason().as_deref(), reason);
@@ -881,7 +881,7 @@ fn the_mod_page_shows_the_reason_when_a_required_dependency_has_no_release_for_t
         &LocalFits::default(),
     )
     .unwrap();
-    let reason = "Needs macaws_lib, which has no release for Sunrise Stable · 0.1.0.";
+    let reason = "Needs macaws_lib, which has no release for Moonfall Stable · 0.1.0.";
     assert!(!p.fit.fits());
     assert_eq!(p.fit.reason().as_deref(), Some(reason));
     // Install is unavailable: no release is picked, and the release row says why.

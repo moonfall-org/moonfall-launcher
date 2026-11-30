@@ -100,7 +100,7 @@ fn remove_kept(home: &Path) -> Result<(), String> {
 fn lock_for_updates(home: &Path) -> Result<crate::browser::HomeLockGuard, String> {
     crate::browser::lock_home(home).map_err(|error| {
         crate::elog!(
-            "Sunrise launcher: could not lock registry updates for {}: {error}",
+            "Moonfall launcher: could not lock registry updates for {}: {error}",
             home.display()
         );
         tr("The launcher couldn't check for unfinished mod updates. You can still play.").into()

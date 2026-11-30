@@ -151,7 +151,7 @@ pub fn holds_game(path: &Path) -> bool {
 
 fn not_a_game(file: &str) -> String {
     trf(
-        "{file} is not a Sunrise game for this computer.",
+        "{file} is not a Moonfall game for this computer.",
         &[("file", file)],
     )
 }
@@ -251,7 +251,7 @@ fn read_at_most(from: impl Read, file: &str) -> Result<Vec<u8>, String> {
     Ok(program)
 }
 
-/// Whether `program` is a Sunrise game for this computer: it starts as this platform's programs
+/// Whether `program` is a Moonfall game for this computer: it starts as this platform's programs
 /// do (PE on Windows, Mach-O on macOS, ELF elsewhere: a Linux build picked on Windows would
 /// only fail to start) and carries the exact game executable identity signature.
 fn is_game(program: &[u8]) -> bool {

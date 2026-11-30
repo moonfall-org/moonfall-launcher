@@ -10,7 +10,7 @@ const MAX_ATTESTATION_BYTES: u64 = 1 << 20;
 pub(crate) fn fetch_release_bytes(url: &str, max_bytes: u64) -> Result<Vec<u8>, String> {
     if !download::github_release_asset(url) {
         return Err(trf(
-            "{url} is not a GitHub release asset URL allowed by the Sunrise v2 registry.",
+            "{url} is not a GitHub release asset URL allowed by the Moonfall v2 registry.",
             &[("url", url)],
         ));
     }
@@ -69,7 +69,7 @@ pub(crate) fn stage_and_verify_v2_release(
     } = transfer;
     let project = index.project(&step.project_id).ok_or_else(|| {
         InstallError::Refused(trf(
-            "Project {project} is not in the Sunrise registry.",
+            "Project {project} is not in the Moonfall registry.",
             &[("project", &step.project_id)],
         ))
     })?;
@@ -79,7 +79,7 @@ pub(crate) fn stage_and_verify_v2_release(
         .find(|r| r.version == step.version && r.file.sha256.eq_ignore_ascii_case(&step.sha256))
         .ok_or_else(|| {
             InstallError::Refused(trf(
-                "Release {version} of {mod} is no longer in the Sunrise registry.",
+                "Release {version} of {mod} is no longer in the Moonfall registry.",
                 &[("version", &step.version), ("mod", &step.name)],
             ))
         })?;
@@ -251,7 +251,7 @@ pub(crate) fn stage_and_verify_v2_release(
         number: release.version.clone(),
         file: relative,
         checksum: format!("SHA-256:{actual_sha256}"),
-        page: format!("{SITE}/{}", project.slug),
+        page: String::new(),
         dependency: step.dependency,
         verdict: Some(tr("Verified").into()),
         install_hold: None,

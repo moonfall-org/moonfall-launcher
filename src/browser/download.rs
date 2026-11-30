@@ -66,7 +66,7 @@ pub(super) fn agent(url: &str) -> Result<ureq::Agent, String> {
 pub fn refuse(file: &FileRef) -> Option<String> {
     if !HOSTS.iter().any(|h| file.url.starts_with(h)) && !github_release_asset(&file.url) {
         return Some(trf(
-            "{url} isn't on Modrinth's or Sunrise's file servers, or a GitHub release.",
+            "{url} isn't on Modrinth's or Moonfall's file servers, or a GitHub release.",
             &[("url", &file.url)],
         ));
     }

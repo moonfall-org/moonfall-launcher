@@ -589,7 +589,7 @@ fn details(view: &View) -> &str {
 #[test]
 fn a_dead_connection_is_one_plain_line_with_the_address_behind_details() {
     let says = [
-        "No connection: Sunrise couldn't check what it needs to play.",
+        "No connection: Moonfall couldn't check what it needs to play.",
         "No connection: the game's files couldn't be downloaded.",
         "No connection: the mod tools couldn't be downloaded.",
         "No connection: the game couldn't be downloaded.",
@@ -607,9 +607,9 @@ fn a_dead_connection_is_one_plain_line_with_the_address_behind_details() {
 
 #[test]
 fn unconfirmed_spawn_does_not_say_the_game_could_not_start() {
-    let message = "Sunrise may have started. Close the game if it opened before trying again.\nWrapper: /some/private/path\nbroken pipe (os error 32)";
+    let message = "Moonfall may have started. Close the game if it opened before trying again.\nWrapper: /some/private/path\nbroken pipe (os error 32)";
     let view = raised(STEPS[0].0, message);
-    assert_eq!(view.said.as_deref(), Some("Sunrise may have started."));
+    assert_eq!(view.said.as_deref(), Some("Moonfall may have started."));
     assert_eq!(details(&view), message);
 }
 
@@ -673,16 +673,16 @@ fn what_a_program_or_the_system_said_is_never_put_beside_play() {
 fn the_launchers_own_sentences_are_said_as_written_and_a_long_one_is_cut_at_a_word() {
     for own in [
         "The game is already running.",
-        "Install a Sunrise game build first.",
+        "Install a Moonfall game build first.",
         "Checking available builds. Press Play when the list is ready.",
         "No downloadable build matches this profile. Choose a game build.",
         "Wait for the preparation to finish, then press Play.",
-        "Sunrise nightly-2026-11-17 is too old for this launcher: install a newer version.",
+        "Moonfall nightly-2026-11-17 is too old for this launcher: install a newer version.",
         "Nov 17 isn't prepared yet: choose Prepare in Play's menu.",
     ] {
         assert_eq!(plain(Step::Start, own), first_sentence(own), "{own}");
     }
-    let long = "The game stopped before it opened a window because the graphics driver on this computer answered with something Sunrise has never seen from any driver before.";
+    let long = "The game stopped before it opened a window because the graphics driver on this computer answered with something Moonfall has never seen from any driver before.";
     let said = plain(Step::Start, long);
     assert!(
         said.ends_with('…') && said.chars().count() <= BRIEF + 1,
@@ -742,7 +742,7 @@ fn the_way_out_is_the_said_problems_own() {
     .view();
     assert_eq!(
         both.said.as_deref(),
-        Some("No connection: Sunrise couldn't check what it needs to play.")
+        Some("No connection: Moonfall couldn't check what it needs to play.")
     );
     assert_eq!(
         both.act,

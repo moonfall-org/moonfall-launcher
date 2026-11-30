@@ -113,7 +113,7 @@ fn dependencies_gone(mods: &[String], build_label: &str) -> String {
     mods.iter()
         .map(|mod_id| {
             trf(
-                "Needs {mod}, which has no release for Sunrise {build}.",
+                "Needs {mod}, which has no release for Moonfall {build}.",
                 &[("mod", mod_id), ("build", build_label)],
             )
         })

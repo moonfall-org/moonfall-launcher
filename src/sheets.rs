@@ -50,7 +50,7 @@ pub(crate) enum Sheet {
     /// Who plays, under the account chip (`account_chip`).
     AccountMenu,
     LauncherUpdate,
-    /// The selected profile's options (Sunrise Extras, its folder), a popover under Home's
+    /// The selected profile's options (Moonfall Extras, its folder), a popover under Home's
     /// menu button.
     ProfileMenu,
     Search,
@@ -71,7 +71,7 @@ pub(crate) enum Sheet {
 /// The way out of a problem the play bar raised, as the Notice sheet's one action.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) enum WayOut {
-    /// The game's own files were not found: point Sunrise at the Minecraft folder.
+    /// The game's own files were not found: point Moonfall at the Minecraft folder.
     MinecraftFolder,
     ProfileFolder(std::path::PathBuf),
     /// The build this setup stays on can't be built for any more: follow its channel again.

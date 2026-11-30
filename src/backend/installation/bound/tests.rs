@@ -225,7 +225,7 @@ fn a_committed_nightly_survives_receipt_failure_and_retries_only_the_receipt() {
             };
             assert_eq!(
                 warning.message(),
-                "Nightly · Nov 20 is installed, but Sunrise couldn't record it as the newest Nightly."
+                "Nightly · Nov 20 is installed, but Moonfall couldn't record it as the newest Nightly."
             );
             assert_eq!(
                 warning.to_string(),

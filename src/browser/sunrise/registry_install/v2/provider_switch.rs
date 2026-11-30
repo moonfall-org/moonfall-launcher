@@ -58,7 +58,7 @@ pub(crate) fn switch_provider_v2_with(
     }
     let to_project = index.project(to_project_id).ok_or_else(|| {
         InstallError::Refused(trf(
-            "Project {project} is not in the Sunrise registry.",
+            "Project {project} is not in the Moonfall registry.",
             &[("project", to_project_id)],
         ))
     })?;
@@ -194,7 +194,7 @@ pub(crate) fn switch_provider_v2_with(
                 match candidates.as_slice() {
                     [] => {
                         return Err(InstallError::NotForVersion(trf(
-                            "{mod} needs {dep} {range}, which has no release fitting Sunrise {build}.",
+                            "{mod} needs {dep} {range}, which has no release fitting Moonfall {build}.",
                             &[
                                 ("mod", &to_project.name),
                                 ("dep", &dep.mod_id),

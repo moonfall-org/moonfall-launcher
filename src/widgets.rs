@@ -198,7 +198,7 @@ pub(crate) fn hover_ease(
     }
 }
 
-/// Sunrise's mark (`docs/media/brand/icon.svg`), cell for cell on its 16 grid: the rays, the sun
+/// Moonfall's mark (`docs/media/brand/icon.svg`), cell for cell on its 16 grid: the rays, the sun
 /// and the horizon on the dark tile.
 pub(crate) fn mark(size: f32) -> Div {
     const CELLS: [(f32, f32, f32, f32, u32); 8] = [
