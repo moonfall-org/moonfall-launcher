@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Sunrise Launcher
+Name=Moonfall
 GenericName=Game launcher
 Comment=Install, prepare and play Sunrise, Minecraft: Java Edition 26.3 rewritten in Rust
 Exec=sunrise-launcher

@@ -150,10 +150,7 @@ impl Launcher {
     /// This launcher's version and its own update: the state of the staged download, and the
     /// action that fits it (Update, or Download again when this copy can't replace itself).
     fn launcher_update_row(&mut self, cx: &mut Context<Self>) -> Div {
-        let title = trf(
-            "Sunrise Launcher {version}",
-            &[("version", backend::VERSION)],
-        );
+        let title = trf("Moonfall {version}", &[("version", backend::VERSION)]);
         use crate::updates::Status;
         let recovery = || {
             self.launcher_download_available().then(|| {
