@@ -453,9 +453,7 @@ fn builds_are_launchers(builds: &Path, data: &Path, location: Option<&Roots>) ->
 /// Takes the install away. Returns what could not be removed (a file in use, say).
 pub fn uninstall(remove_data: bool, progress: impl Fn(Step, f32)) -> Result<Vec<String>, String> {
     let dir = registered()
-        .ok_or_else(|| {
-            crate::i18n::tr("Sunrise Launcher is not installed for this account.").to_string()
-        })?
+        .ok_or_else(|| crate::i18n::tr("Moonfall is not installed for this account.").to_string())?
         .dir;
     close_running_launchers(&progress);
     clean_aside(&dir);

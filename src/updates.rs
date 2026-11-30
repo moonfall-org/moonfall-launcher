@@ -534,7 +534,7 @@ impl Launcher {
 
     pub(super) fn launcher_update_sheet(&self, cx: &mut Context<Self>) -> Option<Stateful<Div>> {
         let offer = self.launcher_update_offer()?;
-        let title = trf("Sunrise Launcher {version}", &[("version", offer.version)]);
+        let title = trf("Moonfall {version}", &[("version", offer.version)]);
         let current = trf(
             "Installed version: {version}",
             &[("version", backend::VERSION)],

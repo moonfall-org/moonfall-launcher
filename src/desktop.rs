@@ -98,7 +98,7 @@ pub fn launcher_entry(exe: &Path) -> String {
         minecraft = crate::backend::played_vanilla(),
     );
     entry
-        .replace("Name=Sunrise\n", "Name=Sunrise Launcher\n")
+        .replace("Name=Sunrise\n", "Name=Moonfall\n")
         .replace("Icon=sunrise\n", &format!("Icon={ICON}\n"))
         .replace(
             "StartupWMClass=sunrise-launcher\n",
