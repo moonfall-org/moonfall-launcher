@@ -1,7 +1,7 @@
 //! What the browser installed into the game folder, and installing, updating and removing it.
 //!
 //! `mod-browser.json` beside `options.txt` lists each file the browser put in `resourcepacks/`,
-//! and each Sunrise mod it put in `sunrise-mods/`: where it came from, its version and its
+//! and each Moonfall mod it put in `sunrise-mods/`: where it came from, its version and its
 //! checksum. Files the player put there themselves are never touched: the browser only replaces
 //! or removes what it lists.
 use super::{pick, safe_name, Kind, Project, Source, SourceId, Support, Version};
@@ -94,7 +94,7 @@ impl ModLabel<'_> {
 
     fn with_source(&self, name: &str) -> String {
         let source = match self.source {
-            ModLabelSource::Registry => tr("Sunrise registry"),
+            ModLabelSource::Registry => tr("Moonfall registry"),
             ModLabelSource::Github => tr("GitHub"),
             ModLabelSource::Local => tr("Local file"),
         };
@@ -190,7 +190,7 @@ pub struct Step {
 }
 
 /// What installing `project` takes, dependencies first, checked before any byte is downloaded:
-/// every file runs in Sunrise and has a version to install.
+/// every file runs in Moonfall and has a version to install.
 pub fn plan(
     source: &dyn Source,
     project: &Project,
@@ -199,13 +199,13 @@ pub fn plan(
 ) -> Result<Vec<Step>, String> {
     if project.kind == Kind::Mod {
         return Err(crate::i18n::trf(
-            "{title} is a Java mod. Sunrise doesn't install Java mods; it installs resource packs, data packs and shader packs from Modrinth.",
+            "{title} is a Java mod. Moonfall doesn't install Java mods; it installs resource packs, data packs and shader packs from Modrinth.",
             &[("title", &project.title)],
         ));
     }
     if project.kind.folder().is_none() {
         return Err(trf(
-            "{title} isn't a pack Sunrise installs as a file.",
+            "{title} isn't a pack Moonfall installs as a file.",
             &[("title", &project.title)],
         ));
     }
@@ -242,7 +242,7 @@ fn add(
     }
     if let Support::No(why) = project.support(game) {
         return Err(trf(
-            "{title} doesn't run in Sunrise: {why}",
+            "{title} doesn't run in Moonfall: {why}",
             &[("title", &project.title), ("why", &why)],
         ));
     }
@@ -254,7 +254,7 @@ fn add(
                 &[("title", &project.title), ("why", &why)],
             ),
             None => trf(
-                "{title} has no version Sunrise runs.",
+                "{title} has no version Moonfall runs.",
                 &[("title", &project.title)],
             ),
         });
@@ -262,7 +262,7 @@ fn add(
     for id in &version.required {
         let needed = source.project(id).map_err(|_| {
             trf(
-                "{title} needs {id} on {source}, which isn't a pack Sunrise loads.",
+                "{title} needs {id} on {source}, which isn't a pack Moonfall loads.",
                 &[
                     ("title", &project.title),
                     ("id", id),
@@ -486,11 +486,11 @@ pub enum PackUpdate {
     Updated(Vec<Entry>),
 }
 
-/// Why a pack installed from Sunrise's first registry can't be updated: that registry is gone,
+/// Why a pack installed from Moonfall's first registry can't be updated: that registry is gone,
 /// and the signed one has no packs.
 pub fn old_registry_pack(title: &str) -> String {
     crate::i18n::trf(
-        "{title} came from Sunrise's old mod registry, which has closed, so it can't be updated. It keeps working as it is.",
+        "{title} came from Moonfall's old mod registry, which has closed, so it can't be updated. It keeps working as it is.",
         &[("title", title)],
     )
 }
@@ -561,12 +561,12 @@ pub struct DataPackInstall {
     pub pack: crate::datapacks::DataPack,
     /// Its version's number.
     pub number: String,
-    /// What of it runs in Sunrise.
+    /// What of it runs in Moonfall.
     pub coverage: crate::datapacks::Coverage,
 }
 
 /// Downloads a project's data pack (checksum checked) into the world folder `world`, under a
-/// free name. Refused when nothing in it runs in Sunrise yet. It isn't recorded with the
+/// free name. Refused when nothing in it runs in Moonfall yet. It isn't recorded with the
 /// browser's installs: the world's data pack list (Home, `worlds datapack-list`) has it.
 pub fn install_datapack(
     source: &dyn Source,
@@ -613,7 +613,7 @@ pub fn install_datapack(
         let coverage = crate::datapacks::coverage(&zip)?;
         if coverage.read.is_empty() {
             return Err(crate::i18n::trf(
-                "{title} would change nothing in Sunrise yet: Sunrise doesn't read its {files}.",
+                "{title} would change nothing in Moonfall yet: Moonfall doesn't read its {files}.",
                 &[("title", &project.title), ("files", &coverage.not_read())],
             ));
         }

@@ -499,14 +499,14 @@ pub fn cache_error(error: crate::storage::Error) -> String {
             tr("A profile still uses this build, so it was kept.").into()
         }
         crate::native_cache::Error::UnprovenReferences => {
-            tr("Sunrise couldn't check which profiles use this build, so it was kept.").into()
+            tr("Moonfall couldn't check which profiles use this build, so it was kept.").into()
         }
         crate::native_cache::Error::UnprovenExclusion => tr(
             "An older game build may still use these files. Remove older game builds if you no longer use them, then try again.",
         )
         .into(),
         crate::native_cache::Error::UnsupportedFilesystem => tr(
-            "Sunrise can't lock files on this drive. Move your data folder to a local drive.",
+            "Moonfall can't lock files on this drive. Move your data folder to a local drive.",
         )
         .into(),
         crate::native_cache::Error::Unsafe(_) => {
@@ -720,10 +720,10 @@ fn ask_github(repo: &str, revision: &str) -> Result<String, String> {
         })
 }
 
-/// How [`build`] starts its error when mods pin another Sunrise revision.
-pub const MISMATCH: &str = "Made for other Sunrise versions: ";
+/// How [`build`] starts its error when mods pin another Moonfall revision.
+pub const MISMATCH: &str = "Made for other Moonfall versions: ";
 
-/// Each pinned mod whose Sunrise revision isn't `revision`, as `id → pin`, and the build's.
+/// Each pinned mod whose Moonfall revision isn't `revision`, as `id → pin`, and the build's.
 fn mismatch(mods: &[Bundle], revision: &str) -> Option<String> {
     let list: Vec<String> = mods
         .iter()
@@ -751,7 +751,7 @@ fn mismatch_error(list: &str) -> String {
     format!("{MISMATCH}{list}; rebuild against this game.")
 }
 
-/// The build id (the Sunrise commit) `version` (an installed release or Nightly) was built from:
+/// The build id (the Moonfall commit) `version` (an installed release or Nightly) was built from:
 /// a developer install's checkout, else what the release's signed copy of its SDK's index names
 /// ([`sdk_cache::build_of`]).
 pub fn revision_of(version: &str) -> Result<String, String> {
@@ -774,7 +774,7 @@ fn revision_evidence(version: &str) -> Result<String, Failed> {
 pub struct About {
     /// The release or Nightly it started from.
     pub base: String,
-    /// The Sunrise commit it compiled.
+    /// The Moonfall commit it compiled.
     pub sunrise: String,
     /// What it compiles: the game or the headless engine a server runs.
     pub target: Target,
@@ -792,7 +792,7 @@ pub(crate) fn checked_about(version: &str) -> Result<Option<About>, String> {
         return Ok(None);
     }
     about_in(&backend::version_dir(version)).map(Some).ok_or_else(|| trf(
-        "Native build {version} has a missing or invalid native-mods.json record. Rebuild it from an installed Sunrise version.",
+        "Native build {version} has a missing or invalid native-mods.json record. Rebuild it from an installed Moonfall version.",
         &[("version", version)],
     ))
 }
@@ -838,7 +838,7 @@ pub fn newest_installed(installed: &[String]) -> Option<&String> {
 }
 
 /// The installed version a build for an instance that plays `current` starts from: `current`
-/// itself, so a rebuild stays on the Sunrise it plays (a native build's own revision, [`about`]).
+/// itself, so a rebuild stays on the Moonfall it plays (a native build's own revision, [`about`]).
 /// With `update`, follow the base build’s channel; with no current build, take the newest install.
 /// An imported build is no commit to build on: its game files' version is.
 pub fn base_for(current: Option<&str>, installed: &[String], update: bool) -> Option<String> {
@@ -858,7 +858,7 @@ pub fn base_for(current: Option<&str>, installed: &[String], update: bool) -> Op
     }
 }
 
-/// The newer Sunrise a build with `update` would move native build `version` to: the newest
+/// The newer Moonfall a build with `update` would move native build `version` to: the newest
 /// installed build on its channel, when it is newer than the one the build started from.
 pub fn update_for(version: &str, installed: &[String]) -> Option<String> {
     newer_than(&about(version)?.base, installed)
@@ -870,7 +870,7 @@ pub fn newer_than(base: &str, installed: &[String]) -> Option<String> {
         .cloned()
 }
 
-/// The installed version `bundles` built on Sunrise `revision` with horizon-mixins `mixins`
+/// The installed version `bundles` built on Moonfall `revision` with horizon-mixins `mixins`
 /// become: `native-<7 digits of the revision>-<12 hex digits>`. The two targets' keys never mix:
 /// a server build salts its hash, so it is another version than the client build of the same
 /// mods. Nor do a set's builds with and without `left_out`: a build leaving mods out salts its
@@ -972,7 +972,7 @@ pub enum Step {
         name: String,
         profile: Profile,
     },
-    /// The mods' own crates checked against Sunrise's `Cargo.lock`.
+    /// The mods' own crates checked against Moonfall's `Cargo.lock`.
     Crates,
     /// The mod tools (the SDK's slices) of a build are fetched: bytes done of the whole.
     Tools {
@@ -1083,7 +1083,7 @@ impl Step {
             ),
             Self::Tool => tr("Building sunrise-mixins (once)").into(),
             Self::Source(revision) => trf(
-                "Downloading Sunrise's source at {revision}",
+                "Downloading Moonfall's source at {revision}",
                 &[("revision", &revision[..7])],
             ),
             Self::Mixins => tr("Applying the mixins").into(),
@@ -1333,7 +1333,7 @@ impl std::fmt::Display for Failed {
             Self::Unreviewed(found) => {
                 let names: Vec<&str> = found.iter().map(|p| p.name.as_str()).collect();
                 f.write_str(&trf(
-                    "Nothing was built: {mods} didn't come from the Sunrise registry, and nobody has checked their code. Confirm the warning to build them, or pass --trust-native-code on the command line.",
+                    "Nothing was built: {mods} didn't come from the Moonfall registry, and nobody has checked their code. Confirm the warning to build them, or pass --trust-native-code on the command line.",
                     &[("mods", &names.join(", "))],
                 ))
             }
@@ -1516,7 +1516,7 @@ fn guard_worlds(home: &Path, left: &[LeftOut], build: &str, leave_out: bool) -> 
     let ids: Vec<String> = left.iter().map(|l| l.id.clone()).collect();
     let at_stake = crate::worlds::at_risk(home, &ids).map_err(|error| {
         Failed::Other(trf(
-            "Your worlds can't be read, so Sunrise can't tell whether they use these mods. Nothing was changed. ({error})",
+            "Your worlds can't be read, so Moonfall can't tell whether they use these mods. Nothing was changed. ({error})",
             &[("error", &error)],
         ))
     })?;
@@ -1756,13 +1756,13 @@ fn pipeline(
 }
 
 /// The pipeline both targets build with ([`build`], [`build_server`]): `folder`'s mods on the
-/// Sunrise revision they pin (else `base`'s, the installed version whose game files the build
+/// Moonfall revision they pin (else `base`'s, the installed version whose game files the build
 /// reuses: a native build's own revision when it is one, [`base_for`]), compiled as `target`
 /// (the game, or the headless engine) and installed as its own version,
 /// `native-<revision>-<key>` (the key hashes the revision, the mods' files, the tool's commit,
 /// the profile and the target). A build already made is used again. A mod pinned to another
-/// Sunrise revision is refused: the error starts with [`MISMATCH`] and names the mismatched pins.
-/// Building never changes a mod's Sunrise pin to match the installed game. Isolation leaves out
+/// Moonfall revision is refused: the error starts with [`MISMATCH`] and names the mismatched pins.
+/// Building never changes a mod's Moonfall pin to match the installed game. Isolation leaves out
 /// only a mod blamed by mixin or compiler diagnostics and its required dependents; servers refuse
 /// failures without leaving anything out.
 /// Nothing of the player's outside the launcher's data is touched: no instance is edited and
@@ -1859,7 +1859,7 @@ fn build_stages(
         if let Some(list) = mismatch(&mods, &revision) {
             if options.exact_home.is_some() {
                 let error = trf(
-                    "Made for other Sunrise versions: {mods}; rebuild against this game.",
+                    "Made for other Moonfall versions: {mods}; rebuild against this game.",
                     &[("mods", &list)],
                 );
                 // A local developer checkout has no alternate surface to compare. An
@@ -2644,7 +2644,7 @@ struct ProfileBuild<'a> {
     cancellation: &'a Cancellation,
 }
 
-/// Builds `folder`'s mods on the Sunrise revision they pin (else `base`'s, the installed version
+/// Builds `folder`'s mods on the Moonfall revision they pin (else `base`'s, the installed version
 /// whose game files the build reuses: a native build's own revision when it is one, [`base_for`])
 /// and points `instance` at the build, the default one included. Returns the build's version; a
 /// build already made is used again. Mods pinning different revisions cannot build together:
@@ -5384,7 +5384,7 @@ printf ']}}\n'
         let routes = planning::classify(&folder, None, &lease, &Cancellation::default()).unwrap();
         assert!(
             matches!(&routes.mods[..], [(id, Route::Unchecked { reason })]
-                if id == "snapshot" && reason.contains("Install Sunrise first")),
+                if id == "snapshot" && reason.contains("Install Moonfall first")),
             "{routes:?}"
         );
         assert_eq!(fs::read(&sentinel).unwrap(), b"retained");
@@ -5571,7 +5571,7 @@ printf ']}}\n'
             .is_some_and(|(_, after)| after.lines().all(|line| line.starts_with("warning: ")))
     }
 
-    /// levzzz5154's decision (2026-10-29): a rebuild stays on the Sunrise the instance plays;
+    /// levzzz5154's decision (2026-10-29): a rebuild stays on the Moonfall the instance plays;
     /// only an update (`--update`, `base_for`'s `update`) moves it to a newer one.
     #[test]
     fn a_rebuild_stays_on_the_instances_sunrise_until_an_update() {

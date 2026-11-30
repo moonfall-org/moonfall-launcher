@@ -3,7 +3,7 @@
 //! download addresses are (`<folder>/<tag>/<file>`, as `gh release download <tag> -D <folder>/<tag>`
 //! makes it): the game's `dev-<date>-<commit>` and its SDK's `sdk-<commit>` side by side.
 //!
-//! While the variable names a folder, every file of Sunrise's releases is read from that folder and
+//! While the variable names a folder, every file of Moonfall's releases is read from that folder and
 //! never from GitHub; one whose release has no subfolder there is refused, not downloaded. The files
 //! are checked exactly as downloaded ones are, against the same signed `SHA256SUMS`. Only an exact
 //! tag installs from it (`sunrise-launcher install dev-<date>-<commit>`), and the installed build
@@ -48,7 +48,7 @@ fn folder_in(value: Option<OsString>) -> Result<Option<PathBuf>, String> {
 }
 
 /// The file read instead of the release download `url` while [`VAR`] names a folder; None when it
-/// is unset, or for an address that isn't a file of Sunrise's releases.
+/// is unset, or for an address that isn't a file of Moonfall's releases.
 pub(crate) fn local(url: &str) -> Result<Option<PathBuf>, String> {
     local_with(std::env::var_os(VAR), url)
 }
@@ -218,7 +218,7 @@ mod tests {
         assert!(other.contains("sdk-0123456"), "{other}");
         assert!(local_with(value(), &url("..", "SHA256SUMS")).is_err());
         assert!(local_with(value(), &url(TAG, "a/b")).is_err());
-        // Anything but Sunrise's release files is untouched.
+        // Anything but Moonfall's release files is untouched.
         assert_eq!(
             local_with(
                 value(),

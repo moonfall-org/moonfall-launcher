@@ -1,7 +1,7 @@
 //! Where the player's own Minecraft files may already live: the folder they chose, the official
 //! launcher's, or another launcher's (Prism Launcher, MultiMC, Modrinth App, ATLauncher,
 //! GDLauncher, Dawn Client), #434.
-//! Preparing always assembles the pinned version into Sunrise's own folder (`data_dir()/minecraft`)
+//! Preparing always assembles the pinned version into Moonfall's own folder (`data_dir()/minecraft`)
 //! from the build's pinned version file, copying files from these folders only when their hash
 //! matches and downloading the rest from Mojang.
 
@@ -62,7 +62,7 @@ impl Pins {
     }
 }
 
-/// Where a build's pinned Minecraft files are assembled: Sunrise's own folder (`dir`) and any
+/// Where a build's pinned Minecraft files are assembled: Moonfall's own folder (`dir`) and any
 /// other launchers' base folders (`sources`) to copy hash-matching files from before downloading.
 pub struct Store<'a> {
     pub dir: &'a Path,
@@ -374,7 +374,7 @@ pub(crate) fn fetch_checked(fetch: Fetch, url: &str, sha1: &str) -> Result<Vec<u
     let body = fetch(url)?;
     match sha1_hex(&body) {
         actual if actual == sha1 => Ok(body),
-        actual => Err(format!("is not the one Sunrise pins (sha1 {actual})")),
+        actual => Err(format!("is not the one Moonfall pins (sha1 {actual})")),
     }
 }
 

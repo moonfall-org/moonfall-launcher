@@ -379,7 +379,7 @@ impl Launcher {
                             if request.as_ref().and_then(|p| p.checked.get()) == Some(&true) {
                                 tr("Every mod in this profile has a release for this build.")
                             } else {
-                                tr("The mod changes aren't known until Sunrise checks this build.")
+                                tr("The mod changes aren't known until Moonfall checks this build.")
                             },
                         );
                     }

@@ -124,7 +124,7 @@ fn wrong_repository_is_rejected() {
 
 #[test]
 fn wrong_workflow_and_ref_are_rejected() {
-    // Real bundle signed by astral-sh/ruff fails Sunrise's workflow policy even when expected matches it.
+    // Real bundle signed by astral-sh/ruff fails Moonfall's workflow policy even when expected matches it.
     let ruff_expected = ExpectedRelease {
         repository_id: RUFF_REPO_ID,
         workflow: RUFF_WORKFLOW,
@@ -134,7 +134,7 @@ fn wrong_workflow_and_ref_are_rejected() {
         Err(Error::UntrustedWorkflow { .. })
     ));
 
-    // Valid Sunrise release workflow tags pass when matching expected.workflow.
+    // Valid Moonfall release workflow tags pass when matching expected.workflow.
     for workflow in [
         SUNRISE_WORKFLOW_V1,
         SUNRISE_WORKFLOW_V2,
@@ -155,7 +155,7 @@ fn wrong_workflow_and_ref_are_rejected() {
             .starts_with(RELEASE_WORKFLOW_REF_PREFIX));
     }
 
-    // Valid Sunrise workflow that does not match the release's listed workflow field is rejected.
+    // Valid Moonfall workflow that does not match the release's listed workflow field is rejected.
     let attested = sample_attested(1234, "alice/mod-a", SUNRISE_WORKFLOW_V1);
     let err = check_release_policy(
         attested,

@@ -170,7 +170,7 @@ fn v2_entry(
         number: release.version.clone(),
         file: format!("{}/{}.smod", mod_list::MODS_DIR, project.mod_id),
         checksum: format!("SHA-256:{}", index::sha256(bytes)),
-        page: format!("{SITE}/{}", project.slug),
+        page: String::new(),
         dependency,
         verdict: Some("Verified".into()),
         install_hold: None,
@@ -1761,12 +1761,12 @@ fn v2_plan_says_why_no_release_of_a_dependency_can_be_used() {
     // 1.2.0 is the only release in range, and it does not fit this build.
     assert_eq!(
         refused("~1.2"),
-        "Compass needs core_lib ~1.2, which has no release fitting Sunrise 26.3-0.1.0."
+        "Compass needs core_lib ~1.2, which has no release fitting Moonfall 26.3-0.1.0."
     );
     // 1.4.0 is in range but not judged for this build yet.
     assert_eq!(
         refused("^1.4"),
-        "Compass needs core_lib, whose fit on Sunrise 26.3-0.1.0 is not known yet."
+        "Compass needs core_lib, whose fit on Moonfall 26.3-0.1.0 is not known yet."
     );
 }
 

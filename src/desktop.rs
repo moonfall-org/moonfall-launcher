@@ -86,7 +86,7 @@ pub fn launcher_entry(exe: &Path) -> String {
          Type=Application\n\
          Name=Sunrise\n\
          GenericName=Game launcher\n\
-         Comment=Install, prepare and play Sunrise, Minecraft: Java Edition {minecraft} rewritten in Rust\n\
+         Comment=Install, prepare and play Moonfall, Minecraft: Java Edition {minecraft} rewritten in Rust\n\
          Exec={}\n\
          TryExec={}\n\
          Icon=sunrise\n\

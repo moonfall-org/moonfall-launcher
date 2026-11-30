@@ -257,7 +257,7 @@ impl Launcher {
                 &local,
             )
             .map(Box::new)
-            .ok_or_else(|| trf("{id} isn't a mod in Sunrise's registry.", &[("id", &id)]))
+            .ok_or_else(|| trf("{id} isn't a mod in Moonfall's registry.", &[("id", &id)]))
         });
         let needs_fetch = immediate.is_none();
         self.mods_state.open = Some(Open {
@@ -296,7 +296,7 @@ impl Launcher {
                         &local,
                     )
                     .map(Box::new)
-                    .ok_or_else(|| trf("{id} isn't a mod in Sunrise's registry.", &[("id", &id)]))
+                    .ok_or_else(|| trf("{id} isn't a mod in Moonfall's registry.", &[("id", &id)]))
                 });
             let _ = tx.send(Event::V2Page(request, result));
         });

@@ -6,7 +6,7 @@ pub(super) fn native_permission(trust: bool) -> Result<(), String> {
     if trust {
         Ok(())
     } else {
-        Err(tr("This native code isn't reviewed by the Sunrise registry. Read its source, then pass --trust-native-code to run it.").into())
+        Err(tr("This native code isn't reviewed by the Moonfall registry. Read its source, then pass --trust-native-code to run it.").into())
     }
 }
 

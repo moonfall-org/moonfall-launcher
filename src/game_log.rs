@@ -127,7 +127,7 @@ pub fn share(api: &str, text: &str) -> Result<Shared, String> {
     if api.is_empty() {
         return Err(crate::i18n::tr("Log sharing is not configured for this build.").into());
     }
-    let body = serde_json::json!({ "content": fit(text), "source": "Sunrise launcher" });
+    let body = serde_json::json!({ "content": fit(text), "source": "Moonfall launcher" });
     let answer: serde_json::Value = ureq::post(&format!("{api}/log"))
         .send_json(body)
         .map_err(|e| {

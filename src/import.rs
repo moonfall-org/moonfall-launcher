@@ -59,11 +59,11 @@ pub fn what(file: &Path) -> Result<Dropped, String> {
         // A game build: the program itself, or a release archive around it.
         // Taken on the extension alone, unread, so that `build_import` is the
         // one to say why a file with this name is not a game -- a better answer
-        // than this function's "nothing in it that Sunrise reads".
+        // than this function's "nothing in it that Moonfall reads".
         Some("exe" | "gz" | "tgz") => return Ok(Dropped::Build),
         Some("mrpack") => {
             return Err(trf(
-                "{name} is a Modrinth modpack: Sunrise doesn't import those.",
+                "{name} is a Modrinth modpack: Moonfall doesn't import those.",
                 &[("name", &name_of(file))],
             ))
         }
@@ -72,7 +72,7 @@ pub fn what(file: &Path) -> Result<Dropped, String> {
         // extension, so a file nothing else claims is read before giving up.
         _ if is_build(file) => return Ok(Dropped::Build),
         _ => {
-            let kinds = crate::i18n::tr_key("a .zip, a .sshader or a Sunrise game build");
+            let kinds = crate::i18n::tr_key("a .zip, a .sshader or a Moonfall game build");
             return Err(trf(
                 "{name} can't be imported: drop {kinds}.",
                 &[("name", &name_of(file)), ("kinds", tr(kinds))],
@@ -88,7 +88,7 @@ pub fn what(file: &Path) -> Result<Dropped, String> {
     let under = |p: &str| names.iter().any(|n| n.starts_with(p));
     if !has("pack.mcmeta") && (has("manifest.json") || prism_instance(&names)) {
         return Err(trf(
-            "{name} is a Java modpack: Sunrise doesn't import those.",
+            "{name} is a Java modpack: Moonfall doesn't import those.",
             &[("name", &name_of(file))],
         ));
     }
@@ -113,7 +113,7 @@ pub fn what(file: &Path) -> Result<Dropped, String> {
         return Ok(Dropped::Build);
     }
     Err(trf(
-        "{name} is neither a pack, a shared profile nor a game build: nothing in it that Sunrise reads.",
+        "{name} is neither a pack, a shared profile nor a game build: nothing in it that Moonfall reads.",
         &[("name", &name_of(file))],
     ))
 }

@@ -58,7 +58,7 @@ impl Launcher {
         profile_build_choices(channel, self.game_releases(), &self.installed)
     }
 
-    /// The release to download for the Sunrise version `tag`, when it isn't installed.
+    /// The release to download for the Moonfall version `tag`, when it isn't installed.
     pub(super) fn release_to_install(&self, tag: &str) -> Option<Release> {
         let Load::Ready(releases) = &self.releases else {
             return None;

@@ -29,7 +29,7 @@ impl Launcher {
             safety_body: if pending.any_native() {
                 tr(NATIVE_DANGER).into()
             } else {
-                tr("Unreviewed mod files have not been checked by Sunrise and can change how your game behaves.").into()
+                tr("Unreviewed mod files have not been checked by Moonfall and can change how your game behaves.").into()
             },
             trust_line: trf(
                 "Only continue if you wrote this mod yourself or trust the person who gave it to you. It will be labelled {badge} and will not receive automatic updates.",
@@ -83,7 +83,7 @@ impl Launcher {
                 }
                 .into(),
                 detail: trf(
-                    "{files} · These files are in this profile's mods folder, but did not come from the Sunrise registry. Sunrise cannot verify who built them or where they came from.",
+                    "{files} · These files are in this profile's mods folder, but did not come from the Moonfall registry. Moonfall cannot verify who built them or where they came from.",
                     &[("files", &files)],
                 ),
             },

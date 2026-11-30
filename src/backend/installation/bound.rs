@@ -51,7 +51,7 @@ impl NightlyReceiptWarning {
         let build = crate::nightly::display_name(&self.tag)
             .unwrap_or_else(|| crate::i18n::tr("Nightly").to_owned());
         crate::i18n::trf(
-            "{build} is installed, but Sunrise couldn't record it as the newest Nightly.",
+            "{build} is installed, but Moonfall couldn't record it as the newest Nightly.",
             &[("build", &build)],
         )
     }
@@ -184,9 +184,9 @@ impl GameDownload {
             && crate::signed::title_version(source, &release.name).as_deref() != Some(tag.as_str())
         {
             let message = if Channel::of(source) == Some(Channel::Dev) {
-                crate::i18n::tr_key("This Dev build's title ({title}) doesn't name its date and commit as Sunrise signs them, so it can't be checked: it was not installed.")
+                crate::i18n::tr_key("This Dev build's title ({title}) doesn't name its date and commit as Moonfall signs them, so it can't be checked: it was not installed.")
             } else {
-                crate::i18n::tr_key("This Nightly's title ({title}) doesn't name its date and commit as Sunrise signs them, so it can't be checked: it was not installed.")
+                crate::i18n::tr_key("This Nightly's title ({title}) doesn't name its date and commit as Moonfall signs them, so it can't be checked: it was not installed.")
             };
             return Err(crate::i18n::trf(
                 message,

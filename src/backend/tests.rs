@@ -404,7 +404,7 @@ fn mojang_downloads_only_for_an_owner() {
     .unwrap_err();
     assert_eq!(
         said.message.trim_start_matches("\n  • "),
-        "Sign in with the Microsoft account that owns Minecraft: Sunrise then downloads 26.3 from Mojang itself."
+        "Sign in with the Microsoft account that owns Minecraft: Moonfall then downloads 26.3 from Mojang itself."
     );
     // An owner: Mojang is asked (and the download fails here, without network).
     let owner = account::Account {
@@ -542,7 +542,7 @@ fn mojang_downloads_only_for_an_owner() {
     }
 }
 
-/// A signed-in owner prepares from Sunrise's own pinned store even when another launcher
+/// A signed-in owner prepares from Moonfall's own pinned store even when another launcher
 /// (e.g. Modrinth App) has the matching client jar alongside a re-issued/patched library:
 /// matching files are copied locally and differing ones are downloaded from Mojang.
 #[test]
@@ -729,7 +729,7 @@ fn signed_in_owner_prepares_from_pinned_store_copying_matching_and_downloading_d
         &|| {
             Err(OwnerDownloadError {
                 verified_owner: false,
-                message: "\n  • Sign in with the Microsoft account that owns Minecraft: Sunrise then downloads 26.3 from Mojang itself.".into(),
+                message: "\n  • Sign in with the Microsoft account that owns Minecraft: Moonfall then downloads 26.3 from Mojang itself.".into(),
             })
         },
     )
@@ -744,7 +744,7 @@ fn signed_in_owner_prepares_from_pinned_store_copying_matching_and_downloading_d
     );
 
     // Behind the developer route (`allow_local_without_owner = true`), every file is checked by
-    // hash and copied into Sunrise's own store (never linked).
+    // hash and copied into Moonfall's own store (never linked).
     let dev_folder = prepare_store_with(
         &pins,
         &fresh_store,
@@ -757,7 +757,7 @@ fn signed_in_owner_prepares_from_pinned_store_copying_matching_and_downloading_d
         &|| {
             Err(OwnerDownloadError {
                 verified_owner: false,
-                message: "\n  • Sign in with the Microsoft account that owns Minecraft: Sunrise then downloads 26.3 from Mojang itself.".into(),
+                message: "\n  • Sign in with the Microsoft account that owns Minecraft: Moonfall then downloads 26.3 from Mojang itself.".into(),
             })
         },
     )
@@ -2261,7 +2261,7 @@ fn only_an_appimage_file_counts() {
     let exe = Path::new("/tmp/.mount_Sunrise123/usr/bin/sunrise-launcher");
     assert_eq!(appimage_path_in(None, Some(mount), exe), None);
     assert_eq!(
-        appimage_path_in(Some(OsStr::new("Sunrise.AppImage")), Some(mount), exe),
+        appimage_path_in(Some(OsStr::new("Moonfall.AppImage")), Some(mount), exe),
         None,
         "a relative path is no $APPIMAGE"
     );
@@ -2430,8 +2430,8 @@ fn published_builds_and_updates_are_channel_scoped() {
 #[test]
 fn links_fall_back_to_the_built_in_ones() {
     let defaults = Links::default();
-    assert_eq!(defaults.discord, "https://discord.gg/eswQcHfRKC");
-    assert_eq!(defaults.website, "https://playsunrise.net");
+    assert!(defaults.discord.is_empty());
+    assert!(defaults.website.is_empty());
     assert_eq!(defaults.roadmap, "");
     assert_eq!(defaults.docs, "");
     assert_eq!(
@@ -2988,10 +2988,10 @@ fn minecraft_folders_in_only_returns_own_store() {
     };
     settings.save_to(&data).unwrap();
 
-    // Without Sunrise's own store, no external folder is returned.
+    // Without Moonfall's own store, no external folder is returned.
     assert!(minecraft_folders_in(&data).is_empty());
 
-    // Once Sunrise's own store exists, only it is returned.
+    // Once Moonfall's own store exists, only it is returned.
     let own = data.join("minecraft");
     fs::create_dir_all(&own).unwrap();
     assert_eq!(minecraft_folders_in(&data), vec![own]);
@@ -3069,7 +3069,7 @@ fn complete_assets_never_passes_external_folder_to_extras() {
         "{v1_args}"
     );
 
-    // With an empty own store present, `extras` receives only Sunrise's own store.
+    // With an empty own store present, `extras` receives only Moonfall's own store.
     let own = data_dir().join("minecraft");
     fs::create_dir_all(&own).unwrap();
     let v2 = setup_version("v2");
@@ -3486,7 +3486,7 @@ fn crash_reports_are_found_and_summarised() {
     let start = std::time::SystemTime::now() - std::time::Duration::from_secs(2);
     assert!(crash_report_in_since(&dir, start).is_none());
     fs::create_dir_all(&dir).unwrap();
-    let report = "---- Sunrise Crash Report ----\n// Details below.\n\nTime: 2026-10-14 09:05:07\nDescription: Unexpected error\n\npanicked at src/game.rs:10:5:\nboom\n\t0: sunrise_client::game::frame\n";
+    let report = "---- Moonfall Crash Report ----\n// Details below.\n\nTime: 2026-10-14 09:05:07\nDescription: Unexpected error\n\npanicked at src/game.rs:10:5:\nboom\n\t0: sunrise_client::game::frame\n";
     fs::write(dir.join("crash-2026-10-14_09.05.07-client.txt"), report).unwrap();
     fs::write(dir.join("notes.txt"), "x").unwrap();
     assert_eq!(

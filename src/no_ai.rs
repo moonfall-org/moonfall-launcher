@@ -1,4 +1,4 @@
-//! The "No AI" switch: one setting that hides and turns off every AI feature of Sunrise (the
+//! The "No AI" switch: one setting that hides and turns off every AI feature of Moonfall (the
 //! companion, agent control through the control socket, `sunrise-ctl`, its MCP server and the
 //! launcher's). The game reads the same line, so its file, key and format stay as they are.
 //!

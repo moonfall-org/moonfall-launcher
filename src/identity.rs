@@ -4,13 +4,13 @@ pub const DESKTOP_ENTRY: &str = "net.playsunrise.launcher.desktop";
 pub const WINDOW_TITLE: &str = crate::i18n::tr_key("Moonfall");
 pub const QUIT_LABEL: &str = crate::i18n::tr_key("Quit Moonfall");
 pub const DISPLAY_NAME: &str = "Moonfall";
-// The installed copy's folder, shortcuts and Add/Remove entry carry Sunrise's own name, never a Horizon install's.
-pub const INSTALL_NAME: &str = "Sunrise Launcher";
+// The installed copy's folder, shortcuts and Add/Remove entry carry Moonfall's own name, never a Horizon install's.
+pub const INSTALL_NAME: &str = "Moonfall Launcher";
 pub const EXECUTABLE: &str = "sunrise-launcher";
 pub const WINDOWS_EXECUTABLE: &str = "sunrise-launcher.exe";
 pub const WINDOWS_EXECUTABLE_PREFIX: &str = "sunrise-launcher.exe.";
 pub const APP_ID: &str = "net.playsunrise.launcher";
-// Sunrise's own data, game and location folders, all under `sunrise/`, and saved accounts, copied on first start from the launchers before it (`carry_over`).
+// Moonfall's own data, game and location folders, all under `sunrise/`, and saved accounts, copied on first start from the launchers before it (`carry_over`).
 pub const KEYCHAIN_SERVICE: &str = "net.playsunrise.launcher";
 pub const LOCATION_FOLDER: &str = "sunrise/location";
 pub const LAUNCHER_FOLDER: &str = "sunrise/launcher";
@@ -26,7 +26,7 @@ pub const PROCESS_FILTER: &str = "IMAGENAME eq sunrise-launcher.exe";
 
 /// The launchers before this one, newest first: Horizon's own, then the arismoko fork's. Each
 /// is (launcher folder, game folder, location folder) under the same bases as this launcher's.
-/// A Sunrise build copies its first data from the first of them that has any (`carry_over`);
+/// A Moonfall build copies its first data from the first of them that has any (`carry_over`);
 /// it never writes to them, and the uninstaller never removes them.
 pub const EARLIER: &[(&str, &str, &str)] = &[
     ("horizon-launcher", "horizon", "horizon-launcher-location"),
@@ -50,9 +50,6 @@ pub fn launcher_folder_in(base: &std::path::Path) -> std::path::PathBuf {
 pub fn game_folder_in(base: &std::path::Path) -> std::path::PathBuf {
     base.join(GAME_FOLDER)
 }
-
-/// Product home used by the Windows installer's About link.
-pub const ABOUT_URL: &str = sunrise_launcher_addresses::LAUNCHER_ABOUT;
 
 /// Whether the uninstaller may remove `path` as this launcher's own data: the complete owned
 /// suffix, not just a generic leaf selected by an override. An earlier launcher's folder

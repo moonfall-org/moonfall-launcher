@@ -145,7 +145,7 @@ impl Launcher {
                 Ok(changed) => switched |= changed,
                 Err(e) => {
                     sunrise_launcher::elog!(
-                        "Sunrise launcher: could not switch to {label}: {}",
+                        "Moonfall launcher: could not switch to {label}: {}",
                         sunrise_launcher::launcher_log::safe_error(&e.to_string())
                     )
                 }
@@ -347,7 +347,7 @@ impl Launcher {
         });
     }
 
-    /// Prepares the selected version from its pinned Minecraft files in Sunrise's own store.
+    /// Prepares the selected version from its pinned Minecraft files in Moonfall's own store.
     pub(crate) fn prepare(&mut self) {
         let Some(tag) = self.selected().cloned() else {
             return;
@@ -425,7 +425,7 @@ impl Launcher {
         // A press that starts nothing says why, where Play's errors show: the button can look
         // ready when it is not (a version prepared elsewhere and since removed, a debug preview).
         let Some(tag) = self.selected().cloned() else {
-            self.client_error = Some(tr("Install a Sunrise game build first.").into());
+            self.client_error = Some(tr("Install a Moonfall game build first.").into());
             return;
         };
         if let Some(why) = self.why_not_now(&tag) {

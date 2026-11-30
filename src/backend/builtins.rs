@@ -1,4 +1,4 @@
-//! Staged built-in mods (`<build>/sunrise-native-mods/<id>/`) for the Sunrise Extras menu
+//! Staged built-in mods (`<build>/sunrise-native-mods/<id>/`) for the Moonfall Extras menu
 //! and the Installed page's required-library rows.
 //!
 //! Built-in toggles are stored as explicit `mod.<id>:true` / `mod.<id>:false`
@@ -12,7 +12,7 @@ use sunrise_launcher_smod::dependencies::{self, Overrides};
 use sunrise_launcher_smod::manifest::{self, Manifest, Package, Side};
 use sunrise_launcher_smod::mod_list::{self, ModList};
 
-/// One user-facing Sunrise Extra (`builtin = true`, `library = false`).
+/// One user-facing Moonfall Extra (`builtin = true`, `library = false`).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ExtraRow {
     pub id: String,
@@ -298,7 +298,7 @@ mod tests {
         write_builtin(
             build.path(),
             "sunrise_ui_lib",
-            "id = 'sunrise_ui_lib'\nname = 'Sunrise UI Library'\nversion = '1.0.0'\n\
+            "id = 'sunrise_ui_lib'\nname = 'Moonfall UI Library'\nversion = '1.0.0'\n\
              builtin = true\ndefault_enabled = false\nlibrary = true\n",
         );
 

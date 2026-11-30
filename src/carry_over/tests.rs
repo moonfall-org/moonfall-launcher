@@ -82,7 +82,7 @@ fn fresh_start_with_horizon_data_copies_nothing_until_accepted() {
     let launcher = crate::identity::launcher_folder_in(&data);
     let game = crate::identity::game_folder_in(&data);
 
-    // Startup cleanup runs with Horizon data present: nothing is copied into Sunrise.
+    // Startup cleanup runs with Horizon data present: nothing is copied into Moonfall.
     cleanup_partial_in(&launcher);
     assert!(!launcher.exists(), "startup must not copy launcher state");
     assert!(!game.exists(), "startup must not copy game files");
@@ -190,7 +190,7 @@ fn accepted_import_copies_data_rewrites_paths_and_leaves_horizon_untouched() {
     assert!(!target.launcher.join("cache").exists());
     assert!(!target.game.join(".horizon-cache").exists());
 
-    // Paths inside settings.json are rewritten to Sunrise's game folder, and prompted is persisted.
+    // Paths inside settings.json are rewritten to Moonfall's game folder, and prompted is persisted.
     let copied: serde_json::Value =
         serde_json::from_slice(&fs::read(target.launcher.join("settings.json")).unwrap()).unwrap();
     assert_eq!(
@@ -200,7 +200,7 @@ fn accepted_import_copies_data_rewrites_paths_and_leaves_horizon_untouched() {
     assert_eq!(copied["language"], "fr");
     assert_eq!(copied["horizon_import_prompted"], true);
 
-    // Existing Sunrise files are never overwritten by a later import.
+    // Existing Moonfall files are never overwritten by a later import.
     fs::write(target.game.join("saves/World/level.dat"), [9, 9, 9]).unwrap();
     import_into(&preview.source, &target, &Cancel::default(), |_| {}).unwrap();
     assert_eq!(
@@ -251,7 +251,7 @@ fn cancelled_import_cleans_up_staging_without_modifying_either_side() {
     assert_eq!(
         (files(&target.launcher), files(&target.game)),
         before_sunrise,
-        "Sunrise files must stay untouched on cancel"
+        "Moonfall files must stay untouched on cancel"
     );
     assert!(fs::read_dir(target.launcher.parent().unwrap())
         .unwrap()
@@ -318,8 +318,8 @@ fn import_merges_instances_settings_and_servers_into_default_initialized_sunrise
     )
     .unwrap();
 
-    // Start from a default-initialized Sunrise profile + settings.json written by accepting import
-    // (horizon_import_prompted = true) + an existing Sunrise server entry.
+    // Start from a default-initialized Moonfall profile + settings.json written by accepting import
+    // (horizon_import_prompted = true) + an existing Moonfall server entry.
     let target = Roots {
         launcher: crate::identity::launcher_folder_in(&data),
         game: crate::identity::game_folder_in(&data),
@@ -346,7 +346,7 @@ fn import_merges_instances_settings_and_servers_into_default_initialized_sunrise
 
     import_into(&source, &target, &Cancel::default(), |_| {}).unwrap();
 
-    // instances.json keeps Sunrise's default entry and adds Horizon's named profile with rewritten path.
+    // instances.json keeps Moonfall's default entry and adds Horizon's named profile with rewritten path.
     let instances_json: serde_json::Value =
         serde_json::from_slice(&fs::read(target.launcher.join("instances.json")).unwrap()).unwrap();
     assert_eq!(instances_json["instances"]["sunrise"]["channel"], "stable");
@@ -359,7 +359,7 @@ fn import_merges_instances_settings_and_servers_into_default_initialized_sunrise
         Some(target.launcher.join("java/21"))
     );
 
-    // settings.json merges Horizon's unset keys (rewritten) without clobbering Sunrise's choices.
+    // settings.json merges Horizon's unset keys (rewritten) without clobbering Moonfall's choices.
     let merged_settings: serde_json::Value =
         serde_json::from_slice(&fs::read(target.launcher.join("settings.json")).unwrap()).unwrap();
     assert_eq!(merged_settings["horizon_import_prompted"], true);

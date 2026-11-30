@@ -508,7 +508,7 @@ fn storage_io_error_message_stays_plain_while_log_detail_keeps_kind_and_code() {
     let plain = error_message(coded);
     assert_eq!(
         plain,
-        "Sunrise couldn't access a file or folder. Close any programs using it and try again."
+        "Moonfall couldn't access a file or folder. Close any programs using it and try again."
     );
     assert!(!plain.contains("os error"));
 

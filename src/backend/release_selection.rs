@@ -16,7 +16,7 @@ pub(super) fn dev(tag: &str) -> Result<Option<Release>, String> {
             &[("tag", tag)],
         ));
     }
-    let missing = || crate::i18n::trf("No Sunrise Dev build is tagged {tag}.", &[("tag", tag)]);
+    let missing = || crate::i18n::trf("No Moonfall Dev build is tagged {tag}.", &[("tag", tag)]);
     let release = match crate::draft_releases::release(tag)? {
         Some(draft) => draft,
         None => crate::github::json_optional(&format!(

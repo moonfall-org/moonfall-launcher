@@ -112,12 +112,12 @@ impl Launcher {
                     .flex_col()
                     .gap(px(8.))
                     .child(said(
-                        tr("Sunrise needs a Microsoft account that owns Minecraft: Java Edition, like other launchers.").into(),
+                        tr("Moonfall needs a Microsoft account that owns Minecraft: Java Edition, like other launchers.").into(),
                         tokens::BODY,
                         palette().text,
                     ))
                     .child(said(
-                        tr("No Minecraft install needed: Sunrise downloads it from Mojang for your account.").into(),
+                        tr("No Minecraft install needed: Moonfall downloads it from Mojang for your account.").into(),
                         tokens::BODY,
                         palette().text,
                     )),
@@ -309,10 +309,10 @@ impl Launcher {
                     .flex_col()
                     .gap(px(8.))
                     .child(ui::text(14., FontWeight::NORMAL, ink::BODY).child(crate::selectable::selectable(tr(
-                        "Sunrise needs a Microsoft account that owns Minecraft: Java Edition, like other launchers.",
+                        "Moonfall needs a Microsoft account that owns Minecraft: Java Edition, like other launchers.",
                     ))))
                     .child(ui::text(14., FontWeight::NORMAL, ink::BODY).child(crate::selectable::selectable(tr(
-                        "No Minecraft install needed: Sunrise downloads it from Mojang for your account.",
+                        "No Minecraft install needed: Moonfall downloads it from Mojang for your account.",
 )))),
             );
         card = match state {

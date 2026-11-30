@@ -340,13 +340,13 @@ fn extras_placeholder() -> Div {
                 .min_w_0()
                 .flex()
                 .flex_col()
-                .child(div().text_size(px(tokens::BODY)).child(tr("Sunrise Extras")))
+                .child(div().text_size(px(tokens::BODY)).child(tr("Moonfall Extras")))
                 .child(
                     div()
                         .text_size(px(tokens::SMALL))
                         .text_color(rgb(palette().muted))
                         .child(tr(
-                            "Sunrise’s additions on top of vanilla. This switch arrives with the build that supports it.",
+                            "Moonfall’s additions on top of vanilla. This switch arrives with the build that supports it.",
                         )),
                 ),
         )

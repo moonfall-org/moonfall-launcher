@@ -538,7 +538,7 @@ impl Launcher {
                 .gap(px(14.))
                 .child(group(vec![now]))
                 .child(hint(tr(
-                    "This server's Sunrise is too old to list its backups here: they're in its backups folder. Update it below.",
+                    "This server's Moonfall is too old to list its backups here: they're in its backups folder. Update it below.",
                 )))
                 .child(self.host_updates(status, cx));
         }
@@ -652,14 +652,14 @@ impl Launcher {
         });
         let about = match (&available, &check, &status.update_last) {
             (Some(tag), _, _) => trf(
-                "Update available: Sunrise {tag} (this server runs {release}). Updating backs up the world first, and goes back by itself if the new version doesn't start.",
+                "Update available: Moonfall {tag} (this server runs {release}). Updating backs up the world first, and goes back by itself if the new version doesn't start.",
                 &[("tag", tag), ("release", &release)],
             ),
-            (None, Some(_), _) => trf("Up to date: Sunrise {release}.", &[("release", &release)]),
+            (None, Some(_), _) => trf("Up to date: Moonfall {release}.", &[("release", &release)]),
             (None, None, Some((last, _))) => {
-                trf("Sunrise {release}. {last}", &[("release", &release), ("last", last)])
+                trf("Moonfall {release}. {last}", &[("release", &release), ("last", last)])
             }
-            (None, None, None) => trf("Sunrise {release}.", &[("release", &release)]),
+            (None, None, None) => trf("Moonfall {release}.", &[("release", &release)]),
         };
         let control = match available {
             Some(tag) => primary(self.host_button(
@@ -671,7 +671,7 @@ impl Launcher {
                     this.servers.update = None;
                     if let Some(dir) = this.servers.open.clone() {
                         let done = trf(
-                            "Updated to Sunrise {tag}. The world was backed up first (Backups).",
+                            "Updated to Moonfall {tag}. The world was backed up first (Backups).",
                             &[("tag", &tag)],
                         );
                         this.servers
@@ -711,7 +711,7 @@ impl Launcher {
             }
         };
         let mut rows = vec![row(
-            tr("This server's Sunrise"),
+            tr("This server's Moonfall"),
             about,
             div().child(control),
         )];

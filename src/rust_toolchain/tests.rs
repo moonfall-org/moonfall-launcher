@@ -821,7 +821,7 @@ fn a_linux_build_names_what_is_missing_and_the_distributions_command() {
 /// exercises the downloaded host compiler, C dependencies, Windows imports and final linker.
 #[cfg(all(target_os = "windows", target_arch = "aarch64"))]
 #[test]
-#[ignore = "downloads the managed Windows ARM64 toolchain and builds Sunrise"]
+#[ignore = "downloads the managed Windows ARM64 toolchain and builds Moonfall"]
 fn managed_arm64_toolchain_builds_the_game() {
     let home = std::env::var_os("SUNRISE_LAUNCHER_HOME").map_or_else(
         || {

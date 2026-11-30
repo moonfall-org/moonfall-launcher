@@ -143,7 +143,7 @@ impl PendingConfirm {
                         icon: "github",
                         headline: tr("Signed local file, not reviewed").into(),
                         detail: trf(
-                            "File: {file} · Built by {repo} ({workflow}) · Sunrise has not checked this code.",
+                            "File: {file} · Built by {repo} ({workflow}) · Moonfall has not checked this code.",
                             &[("file", &path), ("repo", repository), ("workflow", workflow)],
                         ),
                     },
@@ -159,7 +159,7 @@ impl PendingConfirm {
                         icon: "warning",
                         headline: tr("Unsigned local file, not reviewed").into(),
                         detail: trf(
-                            "File: {file} · Sunrise cannot verify who built this file or where it came from.",
+                            "File: {file} · Moonfall cannot verify who built this file or where it came from.",
                             &[("file", &path)],
                         ),
                     },
@@ -180,7 +180,7 @@ impl PendingConfirm {
                     icon: "folder",
                     headline: tr("Local repository folder, not reviewed").into(),
                     detail: trf(
-                        "Folder: {folder} · Mods: {mods} · Sunrise has not checked this code.",
+                        "Folder: {folder} · Mods: {mods} · Moonfall has not checked this code.",
                         &[("folder", &folder_name), ("mods", &mods)],
                     ),
                 }
@@ -206,18 +206,18 @@ impl PendingConfirm {
                                 .collect::<Vec<_>>()
                                 .join(", ");
                             trf(
-                                "Mods: {mods} · Release {tag} ({files}) · Sunrise has not checked this code.",
+                                "Mods: {mods} · Release {tag} ({files}) · Moonfall has not checked this code.",
                                 &[("mods", &mods), ("tag", tag), ("files", &files)],
                             )
                         } else if let Some(tag) = input.source.tag.as_deref() {
                             trf(
-                                "Mods: {mods} · Release {tag} · Sunrise has not checked this code.",
+                                "Mods: {mods} · Release {tag} · Moonfall has not checked this code.",
                                 &[("mods", &mods), ("tag", tag)],
                             )
                         } else {
                             let sha: String = input.source.commit.chars().take(7).collect();
                             trf(
-                                "Mods: {mods} · Commit {sha} · Sunrise has not checked this code.",
+                                "Mods: {mods} · Commit {sha} · Moonfall has not checked this code.",
                                 &[("mods", &mods), ("sha", &sha)],
                             )
                         }
@@ -230,7 +230,7 @@ impl PendingConfirm {
                             .join(", ");
                         let sha: String = input.source.commit.chars().take(7).collect();
                         trf(
-                            "Mods: {mods} · Commit {sha} · Sunrise has not checked this code.",
+                            "Mods: {mods} · Commit {sha} · Moonfall has not checked this code.",
                             &[("mods", &mods), ("sha", &sha)],
                         )
                     }
@@ -532,9 +532,9 @@ fn resolve_link(
     let mods = github_mods::fetch_checked(&found).map_err(|error| match error {
         FetchError::NoMods { release, detail } => FormError::new(
             if release {
-                tr("No Sunrise mods were found in this release.")
+                tr("No Moonfall mods were found in this release.")
             } else {
-                tr("No Sunrise mods were found at this link.")
+                tr("No Moonfall mods were found at this link.")
             },
             detail,
         ),

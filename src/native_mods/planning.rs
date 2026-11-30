@@ -105,7 +105,7 @@ fn classify_bundles(
         }
     };
     let Some(base) = base else {
-        unchecked(&mut result, tr("Install Sunrise first."));
+        unchecked(&mut result, tr("Install Moonfall first."));
         return Ok(result);
     };
     let built_on = checked_about(base)?;

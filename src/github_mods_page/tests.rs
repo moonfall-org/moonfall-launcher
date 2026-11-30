@@ -17,7 +17,7 @@ fn a_refused_github_source_says_what_it_means_and_keeps_the_checkers_words_for_d
         "Jade",
         SourceError::Unproved("Permission denied: /home/someone/profile".into()),
     );
-    assert_eq!(raw.line, "Sunrise couldn't add Jade.");
+    assert_eq!(raw.line, "Moonfall couldn't add Jade.");
     assert!(!raw.line.contains("/home/"));
 
     let offline = pasted_source_error("Jade", SourceError::Github(Failure::Offline("dns".into())));

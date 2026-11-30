@@ -390,7 +390,7 @@ fn assert_world_warning(detail: &str, count: usize) {
     assert_eq!(detail.matches(&warning).count(), 1, "{detail}");
     assert!(
         detail.contains(
-            "Sunrise can't tell which affected blocks and items are still in those worlds."
+            "Moonfall can't tell which affected blocks and items are still in those worlds."
         ),
         "{detail}"
     );

@@ -25,7 +25,6 @@ use winreg::RegKey;
 pub const APP_NAME: &str = crate::identity::INSTALL_NAME;
 const BINARY: &str = crate::identity::WINDOWS_EXECUTABLE;
 const PUBLISHER: &str = crate::identity::PUBLISHER;
-const ABOUT_URL: &str = crate::identity::ABOUT_URL;
 const UNINSTALL_KEY: &str = crate::identity::UNINSTALL_KEY;
 const OWN_KEY: &str = crate::identity::INSTALL_KEY;
 const ASIDE_PREFIX: &str = crate::identity::UNINSTALL_PREFIX;
@@ -247,7 +246,6 @@ fn register(dir: &Path, exe: &Path, version: &str) -> io::Result<()> {
         "QuietUninstallString",
         &format!("\"{exe_s}\" uninstall --quiet"),
     )?;
-    text("URLInfoAbout", ABOUT_URL)?;
     text(
         "InstallDate",
         &chrono::Local::now().format("%Y%m%d").to_string(),
@@ -759,7 +757,7 @@ mod tests {
         let exe = dir.join("Sunrise Launcher").join("sunrise-launcher.exe");
         fs::create_dir_all(exe.parent().unwrap()).unwrap();
         fs::write(&exe, b"x").unwrap();
-        let link = dir.join("Sunrise Launcher.lnk");
+        let link = dir.join("Moonfall Launcher.lnk");
         write_link(&link, &exe).unwrap();
         // The bug this guards: a link whose target the shell read as empty, so a double click did nothing.
         assert_eq!(

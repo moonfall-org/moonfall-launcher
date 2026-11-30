@@ -277,11 +277,11 @@ fn nothing_is_installed_when_a_check_fails() {
     let jar = project("jar", Kind::Mod);
     assert!(plan(&fake, &jar, false, GAME)
         .unwrap_err()
-        .contains("is a Java mod. Sunrise doesn't install Java mods"));
+        .contains("is a Java mod. Moonfall doesn't install Java mods"));
     let modpack = project("pack", Kind::Modpack);
     assert!(plan(&fake, &modpack, false, GAME)
         .unwrap_err()
-        .contains("isn't a pack Sunrise installs"));
+        .contains("isn't a pack Moonfall installs"));
     fs::remove_dir_all(&home).unwrap();
 }
 
@@ -424,7 +424,7 @@ fn data_packs_go_into_a_world_when_something_in_them_runs() {
         .unwrap();
     assert_eq!(
         refused,
-        "Pack terrain would change nothing in Sunrise yet: Sunrise doesn't read its 1 worldgen \
+        "Pack terrain would change nothing in Moonfall yet: Moonfall doesn't read its 1 worldgen \
          world preset."
     );
     // A pack of only recipes, or only worldgen, now does something.

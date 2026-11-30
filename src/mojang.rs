@@ -1,9 +1,9 @@
-//! Assembling the pinned Minecraft version into Sunrise's own folder (`data_dir()/minecraft`):
+//! Assembling the pinned Minecraft version into Moonfall's own folder (`data_dir()/minecraft`):
 //! the version JSON, the client jar, this system's libraries and the assets (the sounds), each
 //! checked against its sha1, in the official launcher's layout. Files already present and whole
 //! are kept; missing or mismatched files are copied from any other launcher's install when their
 //! hash matches, and otherwise downloaded from Mojang for a signed-in account that owns Minecraft:
-//! Java Edition (#434). Nothing of Mojang's is part of Sunrise.
+//! Java Edition (#434). Nothing of Mojang's is part of Moonfall.
 //!
 //! Each file is checked against the size and sha1 Mojang lists, and written whole through a unique
 //! temporary file. A download stopped half way (cancelled, no network) keeps the files it finished:
@@ -128,7 +128,7 @@ fn game_files(
     let v = &pins.version;
     let versions = dir.join("versions").join(v);
     let client = &manifest["downloads"]["client"];
-    // A version Sunrise doesn't pin takes its client's sha1 from its version file, itself
+    // A version Moonfall doesn't pin takes its client's sha1 from its version file, itself
     // checked against the sha1 Mojang's version list gives (`Pins::for_version`).
     let client_sha1 = match pins.client_sha1.as_str() {
         "" => text(client, "sha1", "downloads.client")?,
@@ -616,7 +616,7 @@ fn fetch_file(fetch: Fetch, file: &File) -> Result<Vec<u8>, String> {
     match sha1_hex(&body) {
         actual if actual == file.sha1 => Ok(body),
         actual => Err(trf(
-            "is not the one Sunrise pins (sha1 {actual})",
+            "is not the one Moonfall pins (sha1 {actual})",
             &[("actual", actual.as_str())],
         )),
     }

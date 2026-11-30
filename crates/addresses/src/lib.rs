@@ -8,25 +8,12 @@ pub const MOD_INDEX_V2: &str = "https://sunrise-org.github.io/sunrise-mods/v2/in
 /// The registry's Nightly source listings. A listing does not vet the source or authorize code.
 pub const MOD_SOURCES: &str = "https://sunrise-org.github.io/sunrise-mods/sources.json";
 
-/// A registry project's page on the website is `<this>/<slug>`.
-pub const MOD_PAGES: &str = "https://playsunrise.net/mods";
-
 /// Where the registry's icons and screenshots are served from: the same GitHub Pages site.
 pub const MOD_IMAGES: &str = "https://sunrise-org.github.io/sunrise-mods/";
-
-/// The registry service's API, through the website: ratings (`/ratings`, `/<id>/rating`).
-pub const MOD_API: &str = "https://playsunrise.net/api/mods";
-
-/// The telemetry ingest server (`crates/sunrise-telemetry-server` in the game repository): opt-in
-/// telemetry, the "I'm playing" ping, benchmark uploads (`SUNRISE_TELEMETRY_URL` overrides it).
-pub const TELEMETRY: &str = "https://telemetry.playsunrise.net";
 
 /// The GitHub profile of who made the launcher's look, credited in Settings' About (its picture is
 /// `<this>.png`).
 pub const LAUNCHER_LOOK_CREDIT: &str = "https://github.com/Xmilon";
-
-/// The official launcher installer's product home.
-pub const LAUNCHER_ABOUT: &str = "https://playsunrise.net";
 
 /// Where the game repository publishes each game build's mod SDK (`sdk-<build id>`) and the game
 /// releases whose `sdk.json` names their build; a release's tag and file follow.

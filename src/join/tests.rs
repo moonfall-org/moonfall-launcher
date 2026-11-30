@@ -61,7 +61,7 @@ fn the_featured_pair_is_bundled_and_joins_only_with_an_address() {
     let none = featured_with("");
     assert_eq!(none.len(), 2);
     assert_eq!(none[0].name, "Horizon Minecraft");
-    assert_eq!(none[1].name, "Sunrise server");
+    assert_eq!(none[1].name, "Moonfall server");
     assert!(none.iter().all(|f| f.address.is_none()));
     assert_eq!(none[0].inert, "Address coming soon");
     let set = featured_with("play.example.org");

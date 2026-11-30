@@ -147,7 +147,7 @@ impl Launcher {
                 );
                 panel = panel
                     .child(crate::selectable::selectable(tr(
-                        "Tailscale is installed. Sign in with your own account in Tailscale (Sunrise never sees it), then come back here.",
+                        "Tailscale is installed. Sign in with your own account in Tailscale (Moonfall never sees it), then come back here.",
                     )))
                     .children(cfg!(target_os = "linux").then(|| {
                         hint(trf(
@@ -219,7 +219,7 @@ impl Launcher {
             )
             .child(self.share_invite(&ip, port, cx))
             .child(hint(tr(
-                "Sunrise never turns on Funnel: the server isn't put on the public internet, only shared with the people you invite.",
+                "Moonfall never turns on Funnel: the server isn't put on the public internet, only shared with the people you invite.",
             )));
         self.share_message(panel)
     }
@@ -303,7 +303,7 @@ impl Launcher {
         }
         if port.is_none() {
             d = d.child(hint(tr(
-                "The game port is unavailable, so Sunrise can't check access to that port.",
+                "The game port is unavailable, so Moonfall can't check access to that port.",
             )));
         }
         d = d
@@ -502,7 +502,7 @@ impl Launcher {
                     let snippet = tailscale::snippet(ip, port);
                     div()
                         .child(crate::selectable::selectable(tr(
-                            "Your access controls are your own, so Sunrise leaves them alone. To keep shared friends to Minecraft, add this rule in the admin console:",
+                            "Your access controls are your own, so Moonfall leaves them alone. To keep shared friends to Minecraft, add this rule in the admin console:",
                         )))
                         .child(crate::code_box::code_box(
                             "share-acl-snippet",

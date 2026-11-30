@@ -40,7 +40,7 @@ impl Refusal {
                 None,
             ),
             SourceError::Tools(_) => (
-                named("Sunrise couldn't download the tools it needs to build {mod}. Check your connection and try again."),
+                named("Moonfall couldn't download the tools it needs to build {mod}. Check your connection and try again."),
                 None,
             ),
             SourceError::Build { log, .. } => {
@@ -71,7 +71,7 @@ impl Refusal {
                 name: dependency,
                 failure,
             } => return Self::of(dependency, &SourceError::Github(failure.clone())),
-            SourceError::Unproved(_) => (named("Sunrise couldn't add {mod}."), None),
+            SourceError::Unproved(_) => (named("Moonfall couldn't add {mod}."), None),
         };
         Some(Self {
             said,
@@ -307,7 +307,7 @@ mod tests {
         // A raw error, a path included, never reaches the line people read.
         let raw = "Permission denied: /home/someone/.local/share/sunrise/profiles/a";
         let refusal = Refusal::of("Jade", &SourceError::Unproved(raw.into())).unwrap();
-        assert_eq!(refusal.said, "Sunrise couldn't add Jade.");
+        assert_eq!(refusal.said, "Moonfall couldn't add Jade.");
         assert_eq!(refusal.details, raw);
 
         let log: Arc<str> = "error[E0425]".into();
@@ -335,7 +335,7 @@ mod tests {
         .unwrap();
         assert_eq!(
             dep_missing.said,
-            "Farmer's Delight couldn't be read from GitHub. No Sunrise mod at this commit."
+            "Farmer's Delight couldn't be read from GitHub. No Moonfall mod at this commit."
         );
         assert!(dep_missing.details.is_empty());
 

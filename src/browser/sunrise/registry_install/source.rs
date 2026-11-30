@@ -152,7 +152,7 @@ impl std::fmt::Display for SourceError {
             Self::Github(Failure::RateLimited { .. }) => {
                 f.write_str(tr("GitHub is limiting requests. Try again later."))
             }
-            Self::Github(Failure::NoManifest) => f.write_str(tr("No Sunrise mod at this commit.")),
+            Self::Github(Failure::NoManifest) => f.write_str(tr("No Moonfall mod at this commit.")),
             Self::Github(Failure::Offline(detail) | Failure::Other(detail)) => f.write_str(detail),
             Self::DependencyGithub {
                 failure: Failure::Offline(detail),

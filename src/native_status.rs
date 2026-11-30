@@ -111,7 +111,7 @@ pub fn pending_for(
 pub struct Build {
     /// The release or Nightly it was built on (`native_mods::About::base`).
     pub base: String,
-    /// The Sunrise commit it compiled.
+    /// The Moonfall commit it compiled.
     pub sunrise: String,
     /// The mods whose pin made it compile `sunrise` rather than `base`'s own commit.
     pub pinned_by: Vec<String>,
@@ -130,7 +130,7 @@ impl Build {
 
     /// What build record `about` says.
     fn of(about: native_mods::About) -> Build {
-        // The fork's manifest pins the exact Sunrise commit, so a build is never on a commit
+        // The fork's manifest pins the exact Moonfall commit, so a build is never on a commit
         // its mods did not name: nothing is unknown and no pin list is recorded.
         Build {
             pinned_unknown: false,
@@ -141,7 +141,7 @@ impl Build {
         }
     }
 
-    /// The Sunrise it was built on, as a player reads it (`sunrise_label`).
+    /// The Moonfall it was built on, as a player reads it (`sunrise_label`).
     pub fn sunrise(&self) -> String {
         sunrise_label(&self.base)
     }
@@ -155,7 +155,7 @@ impl Build {
     }
 }
 
-/// A release or Nightly as a player reads it beside "Sunrise": `v0.2.93` as it is,
+/// A release or Nightly as a player reads it beside "Moonfall": `v0.2.93` as it is,
 /// `nightly-2026-10-29-4baa571` as `Nightly 2026-10-29`.
 pub fn sunrise_label(version: &str) -> String {
     match crate::nightly::date_of(version) {
@@ -187,7 +187,7 @@ fn enabled_files(home: &Path) -> Vec<(std::path::PathBuf, Mod)> {
     out
 }
 
-/// The native mods turned on in game folder `home` that pin Sunrise commit `revision`.
+/// The native mods turned on in game folder `home` that pin Moonfall commit `revision`.
 pub fn pinning(home: &Path, revision: &str) -> Vec<String> {
     bundles_on(home)
         .into_iter()

@@ -76,7 +76,7 @@ fn regular(meta: &fs::Metadata) -> bool {
 
 fn unsettled() -> String {
     crate::i18n::tr(
-        "Sunrise couldn't settle the profile's install transaction. The profile can't be used yet. Any recovery data was kept.",
+        "Moonfall couldn't settle the profile's install transaction. The profile can't be used yet. Any recovery data was kept.",
     )
     .into()
 }

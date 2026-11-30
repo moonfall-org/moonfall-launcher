@@ -637,7 +637,7 @@ fn held_change_refusal(id: &str) -> InstallError {
 }
 
 fn unproved_mods() -> String {
-    tr("Sunrise couldn't verify the installed mod set. Nothing was installed.").into()
+    tr("Moonfall couldn't verify the installed mod set. Nothing was installed.").into()
 }
 fn at(path: &Path, error: impl std::fmt::Display) -> String {
     format!("{}: {error}", path.display())

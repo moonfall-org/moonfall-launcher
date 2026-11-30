@@ -318,7 +318,7 @@ mod tests {
             true,
         );
         let detail =
-            "Sunrise couldn't verify the profile's saved game build (managed_play/resources.rs:1)."
+            "Moonfall couldn't verify the profile's saved game build (managed_play/resources.rs:1)."
                 .to_owned();
         let (captured, close_sheet) = route_active_play_build_error(
             &mut pre_verify,

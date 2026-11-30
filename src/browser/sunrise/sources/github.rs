@@ -117,7 +117,7 @@ impl SourceCommit {
 #[derive(Clone)]
 pub struct Details {
     pub commit: Option<SourceCommit>,
-    /// The `[native]` Sunrise build pinned by this exact source commit.
+    /// The `[native]` Moonfall build pinned by this exact source commit.
     pub build_pin: Option<String>,
     /// A saved commit can still be shown, but cannot authorize a new build.
     pub error: Option<Failure>,

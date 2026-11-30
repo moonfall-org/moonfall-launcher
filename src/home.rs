@@ -526,7 +526,7 @@ impl Launcher {
                 .when_some(label, |d, label| d.tooltip(crate::glass_ui::tip(label)))
                 .child(crate::glass_ui::icon(icon, 21., rgb(p.text).into()))
         };
-        // One button for the profile's own options (Sunrise Extras, its folder), in a menu
+        // One button for the profile's own options (Moonfall Extras, its folder), in a menu
         // like the build chooser's. Mods has its tab in the top bar.
         let at = self.ui.home.menu.clone();
         // Its tooltip waits while its menu is open, as the build button's does: it would sit
@@ -753,7 +753,7 @@ impl Launcher {
                 (instances::Channel::Dev, Load::Loading) => tr("Dev · finding builds…").into(),
                 (instances::Channel::Dev, Load::Failed(_)) => tr("Dev · builds didn't load").into(),
                 (instances::Channel::Dev, Load::Ready(_)) => tr("Dev · no build yet").into(),
-                _ => tr("Sunrise").into(),
+                _ => tr("Moonfall").into(),
             },
             |tag| {
                 let shown = base.as_deref().unwrap_or(tag);

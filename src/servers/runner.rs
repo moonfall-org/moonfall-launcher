@@ -129,7 +129,7 @@ pub fn run_managed(
 ) -> Result<(), Problem> {
     let probed = engine_command(dir)?.ok_or_else(|| {
         Problem::plain(tr(
-            "This server's Sunrise build is too old to start from the launcher: update the server to a newer build.",
+            "This server's Moonfall build is too old to start from the launcher: update the server to a newer build.",
         ))
     })?;
     let (mut engine, resources) = prepare_host_resources(dir, probed)?;
@@ -203,7 +203,7 @@ pub(super) fn engine_from_reply(
         .is_none_or(|format| format > ENGINE_COMMAND_FORMAT)
     {
         return Err(Problem::plain(tr(
-            "This server's Sunrise build is newer than the launcher understands: update the launcher.",
+            "This server's Moonfall build is newer than the launcher understands: update the launcher.",
         )));
     }
     if let Some(error) = reply.get("error") {
@@ -215,7 +215,7 @@ pub(super) fn engine_from_reply(
     }
     let unreadable = || {
         Problem::plain(tr(
-            "This server's Sunrise build answered with a start command the launcher can't read: update the launcher.",
+            "This server's Moonfall build answered with a start command the launcher can't read: update the launcher.",
         ))
     };
     let text = |key: &str| reply[key].as_str().ok_or_else(unreadable);

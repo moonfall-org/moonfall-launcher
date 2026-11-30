@@ -60,7 +60,7 @@ impl Launcher {
                     .gap(px(4.))
                     .child(crate::sheets::title(run.headline()))
                     .child(muted(trf(
-                        "{profile} · Sunrise {build}",
+                        "{profile} · Moonfall {build}",
                         &[("profile", &run.profile), ("build", &run.on)],
                     ))),
             )

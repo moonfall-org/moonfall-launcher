@@ -238,7 +238,7 @@ fn an_index_is_refused_by_name_when_its_signature_or_contents_do_not_hold() {
     assert_eq!(
         read().unwrap_err(),
         Refusal::NoSdk {
-            build: "your Sunrise version".into()
+            build: "your Moonfall version".into()
         }
     );
     let good = index_of(&[], rust_toolchain::VERSION).to_json();
@@ -526,7 +526,7 @@ fn a_game_release_names_its_build_through_its_signed_index() {
         &[],
     );
     assert!(matches!(read(replaced), Err(Refusal::Superseded { .. })));
-    // That build signed by a key Sunrise doesn't trust, or a partial upload missing its
+    // That build signed by a key Moonfall doesn't trust, or a partial upload missing its
     // signature or its sums, is a safety refusal.
     let republish = |key: &SigningKey| {
         publish(
@@ -641,7 +641,7 @@ fn sizes_and_builds_read_plainly() {
     assert_eq!(megabytes(71_000_000), "71 MB");
     assert_eq!(megabytes(1), "1 MB");
     // A build with no name here is never shown as its commit.
-    assert_eq!(shown(COMMIT, None), "your Sunrise version");
+    assert_eq!(shown(COMMIT, None), "your Moonfall version");
     // A pin from a mod's manifest is cut only where a character ends.
     assert_eq!(shown("ééééé", None), "ééééé");
 }

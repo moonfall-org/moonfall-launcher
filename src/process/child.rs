@@ -5,7 +5,7 @@ use std::process::{self, ExitStatus};
 
 pub fn unconfirmed_exit(error: io::Error) -> String {
     crate::i18n::trf(
-        "Sunrise started, but the launcher couldn't confirm that it stopped. Close the game if it's still open.\n{reason}",
+        "Moonfall started, but the launcher couldn't confirm that it stopped. Close the game if it's still open.\n{reason}",
         &[("reason", &error.to_string())],
     )
 }

@@ -519,7 +519,7 @@ fn problems_say_what_to_do() {
     assert!(port.message.contains("already used"), "{}", port.message);
     assert!(matches!(port.fix, Some(Fix::UsePort(p)) if p > 25565));
     let files = Problem::explain_with(
-        "sunrise-server: no prepared game files. Sunrise reads them from",
+        "sunrise-server: no prepared game files. Moonfall reads them from",
         "",
         &dir,
     );
@@ -906,9 +906,9 @@ fn the_copy_list_leaves_out_folders_without_a_readable_level_dat() {
 
 #[test]
 fn create_offers_prepare_only_for_game_files_not_yet_prepared() {
-    let not_prepared = SetUpError::NotPrepared("Sunrise v1 isn't prepared yet".into());
+    let not_prepared = SetUpError::NotPrepared("Moonfall v1 isn't prepared yet".into());
     assert_eq!(set_up_problem(not_prepared).fix, Some(Fix::Prepare));
-    let busy = SetUpError::Other("Sunrise v1 is already being prepared.".into());
+    let busy = SetUpError::Other("Moonfall v1 is already being prepared.".into());
     assert_eq!(set_up_problem(busy).fix, None);
     // A copy error whose path happens to say "prepared" is still only a copy error.
     let copy = SetUpError::Other("/home/me/prepared worlds/server: Permission denied".into());

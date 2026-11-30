@@ -1,4 +1,4 @@
-//! Sunrise launcher: installs Sunrise builds, prepares them from the player's own Minecraft,
+//! Moonfall launcher: installs Moonfall builds, prepares them from the player's own Minecraft,
 //! and starts the client or a dedicated server.
 
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
@@ -203,7 +203,7 @@ struct Launcher {
     restart_for_launcher_update: bool,
     /// An explicit same-build repair must not select or prune a build.
     architecture_reinstall: Option<String>,
-    /// The Sunrise version being installed because an instance was made or saved to play it: it
+    /// The Moonfall version being installed because an instance was made or saved to play it: it
     /// becomes the launcher's version only when the launcher has none.
     instance_install: Option<String>,
     /// One for an instance waiting for the install running now to end.
@@ -363,7 +363,7 @@ struct Launcher {
     corners_slider: slider::Slider,
     /// Opt-in data collection: the player's answer and Settings' section (`collection`).
     collection: collection::Collection,
-    /// How many play Sunrise now, while the server answers ("N playing now" on the Play page).
+    /// How many play Moonfall now, while the server answers ("N playing now" on the Play page).
     playing: Option<u64>,
     tx: Sender<Msg>,
     rx: Receiver<Msg>,

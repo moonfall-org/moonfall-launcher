@@ -66,7 +66,7 @@ impl Launcher {
             || self.switch_busy()
         {
             Some(tr(
-                "Sunrise is getting ready to play. Wait for it to finish before changing mods.",
+                "Moonfall is getting ready to play. Wait for it to finish before changing mods.",
             ))
         } else if self.native_step.is_some() {
             Some(tr(

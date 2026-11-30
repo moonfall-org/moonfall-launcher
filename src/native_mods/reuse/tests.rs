@@ -2,16 +2,16 @@ use super::*;
 use crate::native_mods::tests::{dir, scratch_state, write_bundle};
 use std::process::Command;
 
-/// The Sunrise commit the sets build: not the mods' own pin, whose SDK index other tests keep.
+/// The Moonfall commit the sets build: not the mods' own pin, whose SDK index other tests keep.
 const REVISION: &str = "abcdefabcdefabcdefabcdefabcdefabcdefabcd";
-/// The mods' own Sunrise pin (`write_bundle`): what a developer base must build.
+/// The mods' own Moonfall pin (`write_bundle`): what a developer base must build.
 const PINNED: &str = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 const B: &str = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
 const C: &str = "cccccccccccccccccccccccccccccccccccccccc";
 const BASE: &str = "native-aaaaaaa-base00000000";
 const ORIGIN: &str = "26.3-0.1.0";
 
-/// Keeps a signed SDK index for Sunrise `commit`, as a planned build leaves it; `date` makes
+/// Keeps a signed SDK index for Moonfall `commit`, as a planned build leaves it; `date` makes
 /// another index for the same build.
 fn keep_index(commit: &str, date: &str) {
     let mut index = sdk_cache::tests::index_of(&[], rust_toolchain::VERSION);
@@ -48,7 +48,7 @@ struct Set {
     base: String,
     /// The native build the base is, if it is one.
     built_on: Option<About>,
-    /// The Sunrise commit its builds compile.
+    /// The Moonfall commit its builds compile.
     revision: &'static str,
     /// The release its builds start from.
     origin: String,
@@ -60,7 +60,7 @@ struct Set {
 }
 
 impl Set {
-    /// Built on the native build [`BASE`], whose record names Sunrise [`REVISION`].
+    /// Built on the native build [`BASE`], whose record names Moonfall [`REVISION`].
     fn new(name: &str) -> Self {
         keep_index(REVISION, "2026-11-13");
         Self::on_base(

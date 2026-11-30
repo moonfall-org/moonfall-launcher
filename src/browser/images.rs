@@ -1,6 +1,6 @@
 //! Project icons and gallery images, fetched at run time from the sources' image servers and
 //! kept on disk: nothing of a project's art is in the launcher. A URL is fetched only over HTTPS
-//! from Modrinth's CDN or Sunrise's registry, at most [`MAX_DOWNLOAD`] bytes, decoded (PNG, JPEG, WebP,
+//! from Modrinth's CDN or Moonfall's registry, at most [`MAX_DOWNLOAD`] bytes, decoded (PNG, JPEG, WebP,
 //! GIF), scaled down and stored as a PNG the UI draws; the cache is kept under [`MAX_CACHE`] by
 //! dropping the oldest files. After [`FRESH`] an image is asked for again with its server's
 //! validators (`If-None-Match`, `If-Modified-Since`): unchanged, it costs one small answer.
@@ -41,7 +41,7 @@ fn dir(home: &Path) -> PathBuf {
 pub fn refuse(url: &str) -> Option<&'static str> {
     if !HOSTS.iter().any(|h| url.starts_with(h)) {
         return Some(tr(
-            "not on Modrinth's or Sunrise's image servers over HTTPS",
+            "not on Modrinth's or Moonfall's image servers over HTTPS",
         ));
     }
     if url.len() > 2048 || url.contains(char::is_whitespace) {

@@ -149,7 +149,7 @@ impl Launcher {
                         crate::i18n::tr_key("Copying the game files"),
                         move |log| {
                             log(trf(
-                                "Copying the game files prepared for Sunrise {tag}",
+                                "Copying the game files prepared for Moonfall {tag}",
                                 &[("tag", &tag)],
                             ));
                             servers::set_up(&tag)
@@ -330,7 +330,7 @@ impl Launcher {
             let result = (|| {
                 if servers::program().is_none() {
                     let tag =
-                        tag.ok_or_else(|| Problem::plain(tr("Install a Sunrise version first.")))?;
+                        tag.ok_or_else(|| Problem::plain(tr("Install a Moonfall version first.")))?;
                     servers::set_up(&tag).map_err(Problem::plain)?;
                 }
                 if !dir.join("server.toml").is_file() {

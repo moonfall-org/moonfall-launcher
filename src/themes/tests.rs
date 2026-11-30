@@ -245,7 +245,7 @@ fn a_typed_colour_is_worn_as_is_and_survives_settings_json() {
 #[test]
 fn each_theme_brings_back_its_own_accent() {
     let mut kept = std::collections::BTreeMap::new();
-    // No theme saved is Dawn; Sunrise's own sky is picked by name.
+    // No theme saved is Dawn; Moonfall's own sky is picked by name.
     assert_eq!(starting_accent(Some(TWILIGHT), &kept), Accent::VIOLET);
     assert_eq!(starting_accent(None, &kept).rgb(), 0xb4552f);
     assert_eq!(starting_accent(Some("dawn"), &kept).rgb(), 0xb4552f);
@@ -254,7 +254,7 @@ fn each_theme_brings_back_its_own_accent() {
     assert_eq!(starting_accent(Some("dawn"), &kept), Accent::TEAL);
     assert_eq!(starting_accent(None, &kept), Accent::TEAL);
     assert_eq!(starting_accent(Some(TWILIGHT), &kept), Accent::PINK);
-    // A theme this launcher doesn't know is Sunrise's own.
+    // A theme this launcher doesn't know is Moonfall's own.
     assert_eq!(accent_key(Some("from_the_future")), TWILIGHT);
     assert_eq!(
         starting_accent(Some("from_the_future"), &kept),

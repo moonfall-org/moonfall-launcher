@@ -166,7 +166,7 @@ fn hold_updates(fixture: &mut Fixture, succeeds: HoldCase, refusals: &[HoldCase]
             assert_eq!(case, succeeds, "refused hold must not reach review");
             assert!(!impact.risks_worlds());
             let detail = impact.gui_review(&Default::default()).1;
-            assert!(detail.contains("Sunrise can't check whether this update removes blocks or items your worlds use."), "{detail}");
+            assert!(detail.contains("Moonfall can't check whether this update removes blocks or items your worlds use."), "{detail}");
             assert!(!detail.contains("may lose"), "{detail}");
             true
         });

@@ -3,7 +3,7 @@
 //! `start`, `stop`, `config set`, `backup`, `restore`, `update`, `service`, and the control API the running
 //! supervisor serves on 127.0.0.1 for the live status, the log and console commands.
 //!
-//! The programs come from an installed Sunrise version, laid out as `install.sh` lays them out
+//! The programs come from an installed Moonfall version, laid out as `install.sh` lays them out
 //! (`server-runtime/releases/<tag>`, `current`, `game-files/`), so `sunrise-server update` and its
 //! rollback work on them unchanged. The game files are the player's own, copied from the version the
 //! launcher prepared: nothing of Mojang's is downloaded or shipped.

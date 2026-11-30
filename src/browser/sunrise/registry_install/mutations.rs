@@ -241,7 +241,7 @@ impl ChangeImpact {
         }
         match self.affected().count() {
             0 if self.unchecked_update => lines.push(
-                tr("Sunrise can't check whether this update removes blocks or items your worlds use.")
+                tr("Moonfall can't check whether this update removes blocks or items your worlds use.")
                     .into(),
             ),
             0 => (),
@@ -255,7 +255,7 @@ impl ChangeImpact {
         }
         if self.affected().next().is_some() {
             lines.push(
-                tr("Sunrise can't tell which affected blocks and items are still in those worlds.")
+                tr("Moonfall can't tell which affected blocks and items are still in those worlds.")
                     .into(),
             );
         }

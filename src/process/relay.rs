@@ -168,7 +168,7 @@ pub(crate) fn start(
     let label = program.to_string_lossy();
     let failure = |e: io::Error| {
         crate::i18n::trf(
-            "Could not start Sunrise through {wrapper}: {reason}",
+            "Could not start Moonfall through {wrapper}: {reason}",
             &[("wrapper", &label), ("reason", &e.to_string())],
         )
     };
@@ -280,7 +280,7 @@ pub(crate) fn start(
         Ok(Confirmation::Unknown(error)) => {
             wrapper.retire();
             Err(StartError::UnknownSpawn(crate::i18n::trf(
-                "Sunrise may have started. Close the game if it opened before trying again.\nWrapper: {wrapper}\n{reason}",
+                "Moonfall may have started. Close the game if it opened before trying again.\nWrapper: {wrapper}\n{reason}",
                 &[("wrapper", &label), ("reason", &error.to_string())],
             )))
         }
@@ -308,7 +308,7 @@ pub fn private(mode: &OsStr, args: impl Iterator<Item = OsString>) -> Option<i32
         return None;
     }
     Some(run(args).unwrap_or_else(|_| {
-        crate::elog!("{}", crate::i18n::tr("Sunrise didn't start: the game launch is no longer active or could not be verified."));
+        crate::elog!("{}", crate::i18n::tr("Moonfall didn't start: the game launch is no longer active or could not be verified."));
         78
     }))
 }

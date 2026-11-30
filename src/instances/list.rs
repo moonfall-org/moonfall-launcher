@@ -34,7 +34,7 @@ pub(crate) fn list_for_storage_until(
 }
 
 pub(super) fn register_profile(instance: &Instance) {
-    if !(instance.kind == Kind::Default && instance.name.eq_ignore_ascii_case("Sunrise")) {
+    if !(instance.kind == Kind::Default && instance.name.eq_ignore_ascii_case("Moonfall")) {
         crate::launcher_log::hide_profile_name(&instance.name);
     }
     if instance.kind == Kind::Own {
@@ -142,7 +142,7 @@ pub(super) fn list_snapshot_until(
     }
     let mut found = vec![(
         DEFAULT.to_string(),
-        "Sunrise".to_string(),
+        "Moonfall".to_string(),
         Kind::Default,
         game_home.to_path_buf(),
         game_home.to_path_buf(),

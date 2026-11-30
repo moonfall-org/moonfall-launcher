@@ -92,7 +92,7 @@ pub enum Refusal {
 pub enum WayOn {
     /// Play another game build (instance settings, Installation).
     OtherBuild,
-    /// The problem is Sunrise's: report it.
+    /// The problem is Moonfall's: report it.
     Report,
     /// Nothing is wrong but the connection: build again once it is back.
     Retry,
@@ -154,7 +154,7 @@ impl std::fmt::Display for Refusal {
                 &[("build", build)],
             ),
             Self::Unsigned { build, .. } => trf(
-                "The mod tools for {build} didn't pass Sunrise's safety check, so nothing was installed and your game is untouched. Try again later; if it keeps happening, please report it.",
+                "The mod tools for {build} didn't pass Moonfall's safety check, so nothing was installed and your game is untouched. Try again later; if it keeps happening, please report it.",
                 &[("build", build)],
             ),
             Self::Superseded { build } => trf(
@@ -174,7 +174,7 @@ impl std::fmt::Display for Refusal {
                 &[("build", build), ("why", why)],
             ),
             Self::Host => {
-                tr("Native mods can't be built on this computer: Sunrise has no game package for its system yet.").into()
+                tr("Native mods can't be built on this computer: Moonfall has no game package for its system yet.").into()
             }
             Self::Cache(why) => trf(
                 "Could not keep the mod tools: {why}",
@@ -194,14 +194,14 @@ fn megabytes(bytes: u64) -> String {
 }
 
 /// A build as people read it: using the Nightly’s update name ("the Nov 13 update"),
-/// found from an installed version when the index has no name, else "your Sunrise version"
+/// found from an installed version when the index has no name, else "your Moonfall version"
 /// (an imported build or a Dev build), never a commit. Anything but a build id (a mod's manifest
 /// may say anything) is shown as it is, cut where a character ends.
 pub fn shown(commit: &str, nightly: Option<&str>) -> String {
     let name = |name: &str| crate::nightly::update_name(name).unwrap_or_else(|| name.to_owned());
     match nightly.map(str::to_owned).or_else(|| nightly_of(commit)) {
         Some(nightly) => name(&nightly),
-        None if super::is_revision(commit) => crate::i18n::tr("your Sunrise version").to_string(),
+        None if super::is_revision(commit) => crate::i18n::tr("your Moonfall version").to_string(),
         None => commit.get(..7).unwrap_or(commit).to_owned(),
     }
 }
@@ -235,7 +235,7 @@ pub fn known_name(commit: &str) -> String {
     match name_of(commit) {
         Some(name) => name,
         None if super::is_revision(commit) => {
-            crate::i18n::tr("another Sunrise version").to_string()
+            crate::i18n::tr("another Moonfall version").to_string()
         }
         None => commit.get(..7).unwrap_or(commit).to_owned(),
     }

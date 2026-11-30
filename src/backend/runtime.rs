@@ -97,7 +97,7 @@ pub(crate) fn prepare_lock_at(
     let path = dir.join(".preparing.lock");
     let busy = || {
         crate::i18n::trf(
-            "Sunrise {version} is already being prepared.",
+            "Moonfall {version} is already being prepared.",
             &[("version", version)],
         )
     };

@@ -57,7 +57,7 @@ impl Launcher {
                                 .child(
                                     div()
                                         .font_weight(FontWeight::SEMIBOLD)
-                                        .child(tr("The Sunrise registry can't be reached")),
+                                        .child(tr("The Moonfall registry can't be reached")),
                                 )
                                 .child(muted(error))
                                 .child(button("alt-retry", tr("Try again")).on_click(cx.listener(
@@ -233,7 +233,7 @@ impl Launcher {
         if !build_listed {
             if let Some(build) = build_label.as_deref() {
                 page = page.child(muted(trf(
-                    "{build} isn't in the Sunrise registry yet: mods are checked on this computer.",
+                    "{build} isn't in the Moonfall registry yet: mods are checked on this computer.",
                     &[("build", build)],
                 )));
             }
@@ -466,12 +466,12 @@ impl Launcher {
                 if !f.text.trim().is_empty() {
                     if hidden_other_builds == 1 {
                         trf(
-                            "1 mod matches \"{query}\" on other Sunrise builds. Turn on Show all to see which builds it fits.",
+                            "1 mod matches \"{query}\" on other Moonfall builds. Turn on Show all to see which builds it fits.",
                             &[("query", f.text.trim())],
                         )
                     } else {
                         trf(
-                            "{count} mods match \"{query}\" on other Sunrise builds. Turn on Show all to see which builds they fit.",
+                            "{count} mods match \"{query}\" on other Moonfall builds. Turn on Show all to see which builds they fit.",
                             &[
                                 ("count", &hidden_other_builds.to_string()),
                                 ("query", f.text.trim()),
@@ -479,16 +479,16 @@ impl Launcher {
                         )
                     }
                 } else if hidden_other_builds == 1 {
-                    tr("1 mod is available on other Sunrise builds. Turn on Show all to see which builds it fits.")
+                    tr("1 mod is available on other Moonfall builds. Turn on Show all to see which builds it fits.")
                         .to_owned()
                 } else {
                     trf(
-                        "{count} mods are available on other Sunrise builds. Turn on Show all to see which builds they fit.",
+                        "{count} mods are available on other Moonfall builds. Turn on Show all to see which builds they fit.",
                         &[("count", &hidden_other_builds.to_string())],
                     )
                 }
             } else {
-                tr("Try a different search, or turn on Show all to see mods for other Sunrise builds.")
+                tr("Try a different search, or turn on Show all to see mods for other Moonfall builds.")
                     .to_owned()
             };
             return empty_state("search-01", title, line, Some(show_all(cx))).into_any_element();

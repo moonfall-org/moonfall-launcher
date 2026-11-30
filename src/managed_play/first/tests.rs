@@ -963,7 +963,7 @@ fn edits_switch_and_copies_still_hash_the_prepared_files_and_refuse_damage() {
         .unwrap();
     fs::write(active.resource_path().join("fixture-blob.bin"), b"tampered").unwrap();
     let prefix =
-        "Sunrise couldn't verify the profile's saved game build (managed_play/resources.rs:";
+        "Moonfall couldn't verify the profile's saved game build (managed_play/resources.rs:";
     let counted = |what: &str, error: String| {
         assert!(error.starts_with(prefix), "{what}: {error}");
         assert_eq!(

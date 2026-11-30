@@ -18,7 +18,7 @@ MCP: none: the player's switch.
 
 ## `sunrise-launcher versions`
 
-List Sunrise releases, or the installed versions.
+List Moonfall releases, or the installed versions.
 
     sunrise-launcher versions
 
@@ -28,7 +28,7 @@ MCP: `versions`.
 
 ## `sunrise-launcher install`
 
-Download and install a Sunrise build.
+Download and install a Moonfall build.
 
     sunrise-launcher install <TAG>
 
@@ -42,7 +42,7 @@ Install a local unsigned developer build from a trusted checkout.
 
     sunrise-launcher developer-install --program <PROGRAM> --trust-unsigned <CHECKOUT>
 
-- `CHECKOUT`: The trusted clean Sunrise checkout to package
+- `CHECKOUT`: The trusted clean Moonfall checkout to package
 - `--program`: The real sunrise-client executable built from that committed checkout
 - `--trust-unsigned`: Allow executing this checkout's build code and unsigned game with your rights
 
@@ -79,7 +79,7 @@ MCP: none: the player's switch.
 
 ## `sunrise-launcher prepare`
 
-Prepare a version's resources in Sunrise's own store from the pinned Minecraft files.
+Prepare a version's resources in Moonfall's own store from the pinned Minecraft files.
 
     sunrise-launcher prepare
 
@@ -154,7 +154,7 @@ MCP: `native_lock`.
 
 ## `sunrise-launcher native-build`
 
-Native mods (docs/modding/src/how-to/native-mods.md): compile flat Rust mod projects against the profile's exact Sunrise source revision with the launcher's own Rust, as the version the profile then plays. Not sandboxed: the mods' code runs with your rights. If there are no native mods to build, it exits successfully; a server export still fails, as no engine is made. Reclaim disk by hand with `storage --clear all` or Settings → Storage.
+Native mods (docs/modding/src/how-to/native-mods.md): compile flat Rust mod projects against the profile's exact Moonfall source revision with the launcher's own Rust, as the version the profile then plays. Not sandboxed: the mods' code runs with your rights. If there are no native mods to build, it exits successfully; a server export still fails, as no engine is made. Reclaim disk by hand with `storage --clear all` or Settings → Storage.
 
     sunrise-launcher native-build [FOLDER]
 
@@ -303,7 +303,7 @@ MCP: `logs`.
 
 ## `sunrise-launcher update`
 
-Look for a newer Sunrise release and launcher, and install them.
+Look for a newer Moonfall release and launcher, and install them.
 
     sunrise-launcher update
 
@@ -313,7 +313,7 @@ MCP: `update`.
 
 ## `sunrise-launcher desktop-entry`
 
-Linux: put Sunrise in the applications menu (an entry and the icon, under $XDG_DATA_HOME), or take it out with --remove.
+Linux: put Moonfall in the applications menu (an entry and the icon, under $XDG_DATA_HOME), or take it out with --remove.
 
     sunrise-launcher desktop-entry
 

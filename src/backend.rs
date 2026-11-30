@@ -103,7 +103,7 @@ const fn platform_assets(os: &str, arch: &str) -> Option<(&'static str, &'static
 /// what `sunrise-launcher-setup-arm64.exe` installs.
 const OWN_ASSETS: Option<(&str, &str)> =
     platform_assets(std::env::consts::OS, std::env::consts::ARCH);
-/// The game build this launcher installs, None where Sunrise has none.
+/// The game build this launcher installs, None where Moonfall has none.
 pub const ASSET: Option<&str> = match OWN_ASSETS {
     Some((game, _)) => Some(game),
     None => None,
@@ -207,7 +207,7 @@ pub use developer_play::client_as;
 pub(crate) mod installation;
 pub use installation::recover_game_installations;
 
-/// The Minecraft version a Sunrise build targets, from its research-lock.json.
+/// The Minecraft version a Moonfall build targets, from its research-lock.json.
 pub fn game_version(tag: &str) -> String {
     game_version_at(&version_dir(tag))
 }
@@ -310,7 +310,7 @@ pub fn release_notes(tag: Option<&str>) -> Result<Release, String> {
         Some(tag) => release_selection::by_tag(&releases, tag)
             .cloned()
             .ok_or_else(|| {
-                crate::i18n::trf("No Sunrise release is tagged {tag}.", &[("tag", tag)])
+                crate::i18n::trf("No Moonfall release is tagged {tag}.", &[("tag", tag)])
             }),
         None => releases
             .into_iter()
@@ -468,7 +468,7 @@ fn install_explicit_tag_from(
     let (candidates, target) = game_releases_candidates(list, settings);
     let mut release = release_selection::by_tag(&candidates, tag)
         .cloned()
-        .ok_or_else(|| crate::i18n::trf("No Sunrise release is tagged {tag}.", &[("tag", tag)]))?;
+        .ok_or_else(|| crate::i18n::trf("No Moonfall release is tagged {tag}.", &[("tag", tag)]))?;
     if let Some(target) = target {
         check_sdk_offer_strict(&mut release, target, base, keys)?;
     }
@@ -497,7 +497,7 @@ fn install_offered_tag(
             })?
     } else {
         release_selection::by_tag(releases, tag).ok_or_else(|| {
-            crate::i18n::trf("No Sunrise release is tagged {tag}.", &[("tag", tag)])
+            crate::i18n::trf("No Moonfall release is tagged {tag}.", &[("tag", tag)])
         })?
     };
     install_selected_release(release, Some(releases), as_update, install)

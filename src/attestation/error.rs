@@ -64,7 +64,7 @@ impl fmt::Display for Error {
                 &[("actual", actual), ("expected", expected)],
             )),
             Self::UntrustedWorkflow { workflow } => f.write_str(&trf(
-                "This release was not built by Sunrise's release workflow ({workflow}).",
+                "This release was not built by Moonfall's release workflow ({workflow}).",
                 &[("workflow", workflow)],
             )),
             Self::PublisherChanged(change) => f.write_str(&trf(

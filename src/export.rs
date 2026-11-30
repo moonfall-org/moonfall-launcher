@@ -1,4 +1,4 @@
-//! Sharing an instance: its settings, packs and Sunrise mods, and the worlds the player picks,
+//! Sharing an instance: its settings, packs and Moonfall mods, and the worlds the player picks,
 //! as a plain `.zip` of the game folder's layout.
 //!
 //! Only what makes the instance goes in, from a fixed list ([`FILES`], [`FOLDERS`]): never logs,

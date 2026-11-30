@@ -33,7 +33,7 @@ impl Launcher {
         let clear_all = button("alt-storage-clear-all", tr("Clear all…"));
         let size = total.map_or_else(|| uncounted.to_string(), storage::format_bytes);
         let detail = trf(
-            "{size}. Files Sunrise can fetch or make again; your worlds, mods and settings are never part of it.",
+            "{size}. Files Moonfall can fetch or make again; your worlds, mods and settings are never part of it.",
             &[("size", &size)],
         );
         let detail = if size.ends_with('…') {

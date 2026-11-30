@@ -151,7 +151,7 @@ pub(super) fn modpack(action: ModpackCmd, as_json: bool) -> Result<i32, Error> {
         ModpackCmd::List => {
             let registry = sunrise::pack::list();
             if registry.is_empty() && !as_json {
-                println!("{}", tr("No Sunrise modpacks are installed."));
+                println!("{}", tr("No Moonfall modpacks are installed."));
             }
             for p in &registry {
                 if as_json {

@@ -24,7 +24,7 @@ struct Draft {
     icon: Option<Icon>,
     /// A picture chosen, or the saved one removed.
     picture: bool,
-    /// Sunrise's version and builds, for an instance that plays Sunrise.
+    /// Moonfall's version and builds, for an instance that plays Moonfall.
     sunrise: Option<(Option<String>, Channel)>,
     /// The hook fields (before, wrapper, after, variables), once the Hooks section was opened.
     hooks: Option<[String; 4]>,

@@ -8,9 +8,6 @@ use std::path::Path;
 use std::sync::Arc;
 use sunrise_launcher_smod::index_v2;
 
-/// The registry's pages on the website, `<SITE>/<slug>`.
-pub(crate) const SITE: &str = sunrise_launcher_addresses::MOD_PAGES;
-
 /// A GitHub login as GitHub allows it (letters, digits, single dashes, at most 39), so an index
 /// entry can't turn a link into something else.
 fn github_login(login: &str) -> bool {
